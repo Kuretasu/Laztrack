@@ -1,0 +1,11 @@
+{
+  "currency": "₱",
+  "products": [
+    {
+      "id": "example-item",
+      "name": "Example product (replace me)",
+      "url": "https://www.lazada.com.ph/products/your-product-link.html",
+      "target": 999
+    }
+  ]
+}

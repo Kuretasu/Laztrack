@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lazada Price Tracker</title>
+<style>
+:root{--bg:#f6f6fb;--card:#fff;--tx:#1b1b2f;--mut:#6b6b80;--bd:#e3e3ee;--pri:#0f146d;--acc:#f57224;--ok:#13a05b;--bad:#d93b3b}
+@media (prefers-color-scheme:dark){:root{--bg:#10101c;--card:#1a1a2b;--tx:#f0f0fa;--mut:#9a9ab5;--bd:#2c2c42;--pri:#8f95ff;--acc:#ff8a47;--ok:#3ddc8a;--bad:#ff6b6b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}h1{font-size:20px;margin:0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:center}.name{font-weight:700}
+.badge{font-size:12px;padding:3px 8px;border-radius:99px;font-weight:600;background:var(--bd);color:var(--mut);white-space:nowrap}
+.badge.hit{background:var(--ok);color:#fff}.price{font-size:26px;font-weight:800;margin-top:6px}
+.dn{color:var(--ok)}.up{color:var(--bad)}.small{font-size:12px;color:var(--mut)}a{color:var(--acc)}svg{width:100%;height:auto;display:block}
+</style></head><body><main>
+<h1>Lazada Price Tracker</h1><div class="small" id="upd">Loading…</div><div id="list"></div></main>
+<script>
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function chart(it){var h=it.history,W=600,H=220,L=48,R=12,T=14,B=28;
+var v=h.map(function(x){return x.price}).concat([it.target]),mn=Math.min.apply(null,v),mx=Math.max.apply(null,v);
+if(mn===mx){mn-=1;mx+=1}var p=(mx-mn)*.1;mn-=p;mx+=p;
+function X(i){return h.length===1?(L+W-R)/2:L+i*(W-L-R)/(h.length-1)}function Y(a){return T+(mx-a)*(H-T-B)/(mx-mn)}
+var s='<svg viewBox="0 0 '+W+' '+H+'">';
+for(var g=0;g<4;g++){var a=mn+(mx-mn)*g/3,y=Y(a);s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="var(--bd)"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="var(--mut)">'+a.toFixed(0)+'</text>'}
+var ty=Y(it.target);s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+ty+'" y2="'+ty+'" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 4"/><text x="'+(W-R)+'" y="'+(ty-5)+'" text-anchor="end" font-size="11" font-weight="700" fill="var(--acc)">Target '+it.target+'</text>';
+if(h.length>1)s+='<polyline fill="none" stroke="var(--pri)" stroke-width="2.5" points="'+h.map(function(x,i){return X(i)+","+Y(x.price)}).join(" ")+'"/>';
+h.forEach(function(x,i){s+='<circle cx="'+X(i)+'" cy="'+Y(x.price)+'" r="4.5" fill="'+(x.price<=it.target?'var(--ok)':'var(--pri)')+'"><title>'+x.date+': '+x.price+'</title></circle>'});
+var st=Math.max(1,Math.ceil(h.length/5));h.forEach(function(x,i){if(i%st===0||i===h.length-1)s+='<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="var(--mut)">'+x.date.slice(5)+'</text>'});
+return s+'</svg>'}
+fetch("data/prices.json?t="+Date.now()).then(function(r){return r.json()}).then(function(db){
+var c=db.currency||"",f=function(n){return c+Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})};
+document.getElementById("upd").textContent=db.updated?"Last checked "+db.updated.replace("T"," "):"No data yet. Run the workflow once.";
+var out="";Object.keys(db.products).forEach(function(k){var it=db.products[k],h=it.history;if(!h.length)return;
+var l=h[h.length-1],pr=h[h.length-2],d=pr?l.price-pr.price:0,hit=l.price<=it.target,low=Math.min.apply(null,h.map(function(x){return x.price}));
+out+='<div class="card"><div class="top"><div class="name">'+esc(it.name)+'</div><span class="badge '+(hit?'hit':'')+'">'+(hit?'Target reached':'Waiting')+'</span></div>'
++'<div class="price">'+f(l.price)+'</div><div class="small '+(d<0?'dn':d>0?'up':'')+'">'+(pr?(d<0?'▼ ':d>0?'▲ ':'– ')+f(Math.abs(d))+' vs previous':'First entry')+'</div>'
++'<div class="small">Target '+f(it.target)+' · Lowest '+f(low)+' · '+h.length+' days</div>'+chart(it)
++(/^https?:\/\//.test(it.url)?'<a href="'+esc(it.url)+'" target="_blank" rel="noopener">Open on Lazada ↗</a>':'')+'</div>'});
+document.getElementById("list").innerHTML=out||'<div class="card small">No prices logged yet.</div>'
+}).catch(function(){document.getElementById("upd").textContent="Couldn’t load data/prices.json"});
+</script></body></html>

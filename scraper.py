@@ -1,0 +1,154 @@
+"""Daily Lazada price logger. Reads products.json, writes data/prices.json,
+sends a Telegram message on price drops / target reached / scrape failures."""
+import json, os, re, sys, urllib.parse, urllib.request
+from datetime import datetime
+from zoneinfo import ZoneInfo
+from playwright.sync_api import sync_playwright
+
+TZ = ZoneInfo(os.getenv("TZ_NAME", "Asia/Manila"))  # change to match your country
+TODAY = datetime.now(TZ).strftime("%Y-%m-%d")
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
+SELECTORS = [  # fallbacks if structured data is missing; Lazada may change these
+    ".pdp-price_type_normal", "[class*='pdp-price_color']", "[class*='pdp-price']",
+]
+
+
+def parse_price(text):
+    m = re.search(r"\d[\d.,\s]*", text or "")
+    if not m:
+        return None
+    s = m.group(0).strip().replace(" ", "")
+    if "," in s and "." in s:
+        s = s.replace(".", "").replace(",", ".") if s.rfind(",") > s.rfind(".") else s.replace(",", "")
+    elif "," in s:
+        head, _, tail = s.rpartition(",")
+        s = head.replace(",", "") + "." + tail if len(tail) == 2 else s.replace(",", "")
+    elif s.count(".") > 1 or (s.count(".") == 1 and len(s.rpartition(".")[2]) == 3):
+        s = s.replace(".", "")
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def find_in_json(node):
+    if isinstance(node, dict):
+        for k in ("price", "lowPrice"):
+            if k in node and parse_price(str(node[k])):
+                return parse_price(str(node[k]))
+        for v in node.values():
+            r = find_in_json(v)
+            if r:
+                return r
+    elif isinstance(node, list):
+        for v in node:
+            r = find_in_json(v)
+            if r:
+                return r
+    return None
+
+
+def extract_price(page):
+    for raw in page.locator("script[type='application/ld+json']").all_text_contents():
+        try:
+            r = find_in_json(json.loads(raw))
+            if r:
+                return r
+        except Exception:
+            pass
+    for sel in ("meta[property='product:price:amount']", "meta[property='og:price:amount']"):
+        el = page.locator(sel)
+        if el.count():
+            r = parse_price(el.first.get_attribute("content"))
+            if r:
+                return r
+    for sel in SELECTORS:
+        el = page.locator(sel)
+        if el.count():
+            r = parse_price(el.first.inner_text())
+            if r:
+                return r
+    return None
+
+
+def fetch_price(browser, url, tries=3):
+    for _ in range(tries):
+        ctx = browser.new_context(user_agent=UA, locale="en-US", viewport={"width": 1280, "height": 900})
+        page = ctx.new_page()
+        try:
+            page.goto(url, wait_until="domcontentloaded", timeout=45000)
+            page.wait_for_timeout(5000)
+            price = extract_price(page)
+            if price:
+                return price
+        except Exception as e:
+            print("  attempt failed:", e)
+        finally:
+            ctx.close()
+    return None
+
+
+def telegram(msg):
+    token, chat = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
+    if not (token and chat):
+        print("[no telegram configured]", msg)
+        return
+    data = urllib.parse.urlencode({"chat_id": chat, "text": msg}).encode()
+    try:
+        urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data, timeout=20)
+    except Exception as e:
+        print("telegram error:", e)
+
+
+def main():
+    cfg = json.load(open("products.json", encoding="utf-8"))
+    try:
+        db = json.load(open("data/prices.json", encoding="utf-8"))
+    except Exception:
+        db = {"products": {}}
+    db["currency"] = cfg.get("currency", "")
+    cur = db["currency"]
+    failures = 0
+
+    launch = {"headless": True}
+    if os.getenv("PROXY_URL"):
+        launch["proxy"] = {"server": os.environ["PROXY_URL"]}
+
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(**launch)
+        for p in cfg["products"]:
+            rec = db["products"].setdefault(p["id"], {"history": []})
+            rec.update(name=p["name"], url=p["url"], target=p["target"])
+            print("Checking", p["name"])
+            price = fetch_price(browser, p["url"])
+            if price is None:
+                failures += 1
+                telegram(f"⚠️ Couldn't read the price for {p['name']}. Lazada may have changed its page or blocked the bot.")
+                continue
+            hist = rec["history"]
+            prev = hist[-1]["price"] if hist else None
+            if hist and hist[-1]["date"] == TODAY:
+                prev = hist[-2]["price"] if len(hist) > 1 else None
+                hist[-1]["price"] = price
+            else:
+                hist.append({"date": TODAY, "price": price})
+            print(f"  {price} (previous {prev})")
+
+            line = f"{p['name']}\n{cur}{price:,.2f}"
+            if prev is not None and price < prev:
+                telegram(f"📉 Price drop!\n{line} (was {cur}{prev:,.2f})\n{p['url']}")
+            elif price <= p["target"] and (prev is None or prev > p["target"]):
+                telegram(f"🎯 Target reached!\n{line} (target {cur}{p['target']:,.2f})\n{p['url']}")
+        browser.close()
+
+    # drop products removed from products.json
+    ids = {p["id"] for p in cfg["products"]}
+    db["products"] = {k: v for k, v in db["products"].items() if k in ids}
+    db["updated"] = datetime.now(TZ).isoformat(timespec="minutes")
+    json.dump(db, open("data/prices.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    sys.exit(1 if failures == len(cfg["products"]) and failures else 0)
+
+
+if __name__ == "__main__":
+    main()
