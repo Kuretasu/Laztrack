@@ -148,6 +148,7 @@ def main():
     ids = {p["id"] for p in cfg["products"]}
     db["products"] = {k: v for k, v in db["products"].items() if k in ids}
     db["updated"] = datetime.now(TZ).isoformat(timespec="minutes")
+    os.makedirs("data", exist_ok=True)
     json.dump(db, open("data/prices.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     sys.exit(1 if failures == len(cfg["products"]) and failures else 0)
 
