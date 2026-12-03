@@ -2,12 +2,6 @@
   "currency": "₱",
   "products": [
     {
-      "id": "example-item",
-      "name": "Example product (replace me)",
-      "url": "https://www.lazada.com.ph/products/your-product-link.html",
-      "target": 999
-    },
-    {
       "id": "6tb-seagate-ironwolf-i3os",
       "name": "6TB seagate ironwolf",
       "url": "https://www.lazada.com.ph/products/seagate-ironwolf-35-256mb-nas-hard-disk-drive-capacity-2tb-4tb-6tb-8tb-10tb-12tb-nas-hdd-seagate-hard-disk-drive-with-3-years-data-recovery-service-i337332088-s27851490300.html?",
