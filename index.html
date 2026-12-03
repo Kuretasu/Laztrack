@@ -3,40 +3,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lazada Price Tracker</title>
 <style>
-:root{--bg:#f6f6fb;--card:#fff;--tx:#1b1b2f;--mut:#6b6b80;--bd:#e3e3ee;--pri:#0f146d;--acc:#f57224;--ok:#13a05b;--bad:#d93b3b}
-@media (prefers-color-scheme:dark){:root{--bg:#10101c;--card:#1a1a2b;--tx:#f0f0fa;--mut:#9a9ab5;--bd:#2c2c42;--pri:#8f95ff;--acc:#ff8a47;--ok:#3ddc8a;--bad:#ff6b6b}}
+:root{--bg:#0c0c14;--card:#12121c;--inp:#171726;--bd:#23233a;--tx:#f2f2fa;--mut:#7d7d9a;--line:#5b7cf0;--acc:#f59e42;--ok:#3ddc7a;--bad:#f0586b}
+@media (prefers-color-scheme:light){:root{--bg:#f4f5fb;--card:#fff;--inp:#f4f5fb;--bd:#e1e2ee;--tx:#1b1b2f;--mut:#6b6b80;--line:#3f5fe0;--acc:#e8650f;--ok:#12994f;--bad:#d23a4c}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,sans-serif}
-main{max-width:640px;margin:0 auto;padding:16px}h1{font-size:20px;margin:0}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0}
-.top{display:flex;justify-content:space-between;gap:8px;align-items:center}.name{font-weight:700}
-.badge{font-size:12px;padding:3px 8px;border-radius:99px;font-weight:600;background:var(--bd);color:var(--mut);white-space:nowrap}
-.badge.hit{background:var(--ok);color:#fff}.price{font-size:26px;font-weight:800;margin-top:6px}
-.dn{color:var(--ok)}.up{color:var(--bad)}.small{font-size:12px;color:var(--mut)}a{color:var(--acc)}svg{width:100%;height:auto;display:block}
-input{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;margin-top:4px}
-label{font-size:12px;color:var(--mut);display:block;margin-top:8px}
-button{border:0;border-radius:10px;padding:10px 14px;background:var(--pri);color:#fff;font:inherit;font-weight:600;cursor:pointer}
-:root button{color:#fff}@media (prefers-color-scheme:dark){button{color:#10101c}}
+main{max-width:600px;margin:0 auto;padding:16px}h1{font-size:20px;margin:0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;margin:14px 0;overflow:hidden}
+.pad{padding:14px}.top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.name{font-weight:700;font-size:16px}.chip{display:inline-block;margin-top:4px;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--inp);border:1px solid var(--bd);color:var(--mut)}
+.badge{font-size:12px;padding:3px 9px;border-radius:99px;font-weight:700;background:var(--ok);color:#06210f;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.stats div{padding:12px 4px;text-align:center;border-right:1px solid var(--bd)}.stats div:last-child{border:0}
+.stats small{display:block;font-size:10px;letter-spacing:.08em;color:var(--mut);text-transform:uppercase;margin-bottom:4px}
+.stats b{font-size:15px}
+.cap{font-size:11px;letter-spacing:.1em;color:var(--mut);font-weight:700;margin-bottom:6px}
+.small{font-size:12px;color:var(--mut)}a{color:var(--acc)}svg{width:100%;height:auto;display:block}
+.dn{color:var(--ok)}.up{color:var(--bad)}
+input{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--inp);color:var(--tx);font:inherit;margin-top:4px}
+label{font-size:13px;color:var(--mut);display:block;margin-top:10px}
+.pre{display:flex;margin-top:10px;border:1px solid var(--bd);border-radius:10px;background:var(--inp);overflow:hidden}
+.pre span{padding:12px 14px;color:var(--mut);border-right:1px solid var(--bd);font-weight:700}
+.pre input{border:0;margin:0;border-radius:0;background:transparent}
+button{border:0;border-radius:10px;padding:12px 14px;background:var(--line);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 button.g{background:transparent;color:var(--mut);border:1px solid var(--bd);font-weight:500}
-button.d{background:transparent;color:var(--bad);padding:6px 8px}button:disabled{opacity:.5}
-.row{display:flex;gap:8px}.row>*{flex:1}summary{cursor:pointer;font-weight:600}
-#msg{padding:10px;border-radius:10px;margin:10px 0;display:none;font-size:14px}
-#msg.ok{display:block;background:var(--ok);color:#fff}#msg.err{display:block;background:var(--bad);color:#fff}
+button.rm{background:rgba(240,88,107,.15);color:var(--bad);border:1px solid var(--bad)}button:disabled{opacity:.5}
+.row{display:flex;gap:10px;margin-top:12px}.row>*{flex:1}summary{cursor:pointer;font-weight:600}
+#msg{padding:10px;border-radius:10px;margin:10px 0;display:none;font-size:14px;color:#fff}
+#msg.ok{display:block;background:#13a05b}#msg.err{display:block;background:#d23a4c}
 </style></head><body><main>
 <div class="top"><div><h1>Lazada Price Tracker</h1><div class="small" id="upd">Loading…</div></div>
 <button class="g" id="chk">Check now</button></div>
 <div id="msg"></div>
 
-<details class="card" id="setup"><summary>Settings (one-time)</summary>
+<details class="card pad" id="setup"><summary>Settings (one-time)</summary>
 <label>GitHub token</label><input id="tok" type="password" placeholder="github_pat_..." autocomplete="off">
 <div class="row"><div><label>GitHub username</label><input id="own"></div><div><label>Repository name</label><input id="rep"></div></div>
-<div class="row" style="margin-top:10px"><button id="sv">Save settings</button></div>
-<div class="small" style="margin-top:6px">The token stays in this browser only. Without it you can view prices but not add products.</div></details>
+<div class="row"><button id="sv">Save settings</button></div>
+<div class="small" style="margin-top:8px">The token stays in this browser only. Without it you can view prices but not change products.</div></details>
 
-<div class="card"><strong>Add product</strong>
-<label>Name</label><input id="n" placeholder="e.g. Wireless earbuds">
+<div class="card pad"><div class="cap">ADD PRODUCT</div>
+<label>Name</label><input id="n" placeholder="e.g. External hard drive">
 <label>Lazada link</label><input id="u" placeholder="https://www.lazada..." inputmode="url">
-<label>Target price</label><input id="t" type="number" step="0.01" inputmode="decimal">
-<div class="row" style="margin-top:12px"><button id="add">Add product</button></div></div>
+<label>Variant label (optional)</label><input id="vr" placeholder="e.g. 6TB, Black">
+<label>Target price (optional)</label><input id="t" type="number" step="0.01" inputmode="decimal" placeholder="Enter target price">
+<div class="row"><button id="add">Add product</button></div>
+<div class="small" style="margin-top:8px">For a specific variant (colour, size, storage), select it on Lazada first and paste that page’s link.</div></div>
 <div id="list"></div></main>
 <script>
 var cfg={token:"",owner:"",repo:""},prods=[],db={products:{}},cur="";
@@ -48,12 +58,14 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function msg(t,ok){var m=$("msg");m.textContent=t;m.className=ok?"ok":"err";if(ok)setTimeout(function(){m.className=""},6000)}
 function b64d(s){var b=atob(s.replace(/\s/g,"")),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new TextDecoder().decode(a)}
 function b64e(s){var a=new TextEncoder().encode(s),b="";a.forEach(function(x){b+=String.fromCharCode(x)});return btoa(b)}
+function f(n){return cur+Number(n).toLocaleString(undefined,{maximumFractionDigits:2})}
+function dl(d){return new Date(d+"T00:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"})}
 async function gh(path,method,body){
   var r=await fetch("https://api.github.com"+path,{method:method||"GET",headers:{Authorization:"Bearer "+cfg.token,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
   if(!r.ok){var t="";try{t=(await r.json()).message}catch(e){}throw new Error(r.status+" "+t)}
   return r.status===204?null:r.json()}
-var R=function(){return "/repos/"+cfg.owner+"/"+cfg.repo}
-async function readCfg(){var f=await gh(R()+"/contents/products.json");return{data:JSON.parse(b64d(f.content)),sha:f.sha}}
+function R(){return "/repos/"+cfg.owner+"/"+cfg.repo}
+async function readCfg(){var x=await gh(R()+"/contents/products.json");return{data:JSON.parse(b64d(x.content)),sha:x.sha}}
 async function mutate(fn,message){
   var c=await readCfg();fn(c.data);
   await gh(R()+"/contents/products.json","PUT",{message:message,content:b64e(JSON.stringify(c.data,null,2)+"\n"),sha:c.sha});
@@ -61,31 +73,48 @@ async function mutate(fn,message){
 async function runCheck(){var info=await gh(R());await gh(R()+"/actions/workflows/check-prices.yml/dispatches","POST",{ref:info.default_branch})}
 function need(){if(!cfg.token||!cfg.owner||!cfg.repo){$("setup").open=true;msg("Add your GitHub token in Settings first.");return false}return true}
 
-function chart(it){var h=it.history,W=600,H=220,L=48,R2=12,T=14,B=28;
-var v=h.map(function(x){return x.price}).concat([it.target]),mn=Math.min.apply(null,v),mx=Math.max.apply(null,v);
-if(mn===mx){mn-=1;mx+=1}var p=(mx-mn)*.1;mn-=p;mx+=p;
-function X(i){return h.length===1?(L+W-R2)/2:L+i*(W-L-R2)/(h.length-1)}function Y(a){return T+(mx-a)*(H-T-B)/(mx-mn)}
-var s='<svg viewBox="0 0 '+W+' '+H+'">';
-for(var g=0;g<4;g++){var a=mn+(mx-mn)*g/3,y=Y(a);s+='<line x1="'+L+'" x2="'+(W-R2)+'" y1="'+y+'" y2="'+y+'" stroke="var(--bd)"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="var(--mut)">'+a.toFixed(0)+'</text>'}
-var ty=Y(it.target);s+='<line x1="'+L+'" x2="'+(W-R2)+'" y1="'+ty+'" y2="'+ty+'" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 4"/><text x="'+(W-R2)+'" y="'+(ty-5)+'" text-anchor="end" font-size="11" font-weight="700" fill="var(--acc)">Target '+it.target+'</text>';
-if(h.length>1)s+='<polyline fill="none" stroke="var(--pri)" stroke-width="2.5" points="'+h.map(function(x,i){return X(i)+","+Y(x.price)}).join(" ")+'"/>';
-h.forEach(function(x,i){s+='<circle cx="'+X(i)+'" cy="'+Y(x.price)+'" r="4.5" fill="'+(x.price<=it.target?'var(--ok)':'var(--pri)')+'"><title>'+x.date+': '+x.price+'</title></circle>'});
-var st=Math.max(1,Math.ceil(h.length/5));h.forEach(function(x,i){if(i%st===0||i===h.length-1)s+='<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="var(--mut)">'+x.date.slice(5)+'</text>'});
-return s+'</svg>'}
+function chart(p,h,idx){
+  var W=600,H=250,L=74,Rm=18,T=30,B=32,hasT=p.target!=null;
+  var pr=h.map(function(x){return x.price}),vals=hasT?pr.concat([p.target]):pr.slice();
+  var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals);
+  if(mn===mx){mn-=1;mx+=1}var pad=(mx-mn)*.12;mn-=pad;mx+=pad;
+  function X(i){return h.length===1?(L+W-Rm)/2:L+i*(W-L-Rm)/(h.length-1)}
+  function Y(a){return T+(mx-a)*(H-T-B)/(mx-mn)}
+  var s='<svg viewBox="0 0 '+W+' '+H+'"><defs><linearGradient id="g'+idx+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--line);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--line);stop-opacity:.02"/></linearGradient></defs>';
+  for(var g=0;g<5;g++){var a=mn+(mx-mn)*g/4,y=Y(a);
+    s+='<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+y+'" y2="'+y+'" stroke="var(--bd)" stroke-dasharray="3 4"/><text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="var(--mut)">'+cur+Math.round(a).toLocaleString()+'</text>'}
+  if(h.length>1){var base=Y(mn);
+    s+='<path d="M'+X(0)+','+base+' '+h.map(function(x,i){return"L"+X(i)+","+Y(x.price)}).join(" ")+' L'+X(h.length-1)+','+base+' Z" fill="url(#g'+idx+')"/>';
+    s+='<polyline fill="none" stroke="var(--line)" stroke-width="2.5" stroke-linejoin="round" points="'+h.map(function(x,i){return X(i)+","+Y(x.price)}).join(" ")+'"/>'}
+  if(hasT){var ty=Y(p.target);s+='<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+ty+'" y2="'+ty+'" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 4"/><text x="'+(W-Rm)+'" y="'+(ty-6)+'" text-anchor="end" font-size="11" font-weight="700" fill="var(--acc)">Target '+f(p.target)+'</text>'}
+  var hi=pr.indexOf(Math.max.apply(null,pr)),lo=pr.indexOf(Math.min.apply(null,pr)),mark=h.length>1&&hi!==lo;
+  h.forEach(function(x,i){if(mark&&(i===hi||i===lo))return;s+='<circle cx="'+X(i)+'" cy="'+Y(x.price)+'" r="4" fill="var(--card)" stroke="var(--line)" stroke-width="2"><title>'+dl(x.date)+': '+f(x.price)+'</title></circle>'});
+  function pin(i,col,dy){var x=X(i),y=Y(h[i].price),an=x<L+50?"start":x>W-60?"end":"middle";
+    return '<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+col+'" stroke="var(--card)" stroke-width="2"><title>'+dl(h[i].date)+': '+f(h[i].price)+'</title></circle><text x="'+x+'" y="'+(y+dy)+'" text-anchor="'+an+'" font-size="12" font-weight="700" fill="'+col+'">'+f(h[i].price)+'</text>'}
+  if(mark)s+=pin(hi,"var(--bad)",-13)+pin(lo,"var(--ok)",23);
+  var st=Math.max(1,Math.ceil(h.length/5));
+  h.forEach(function(x,i){if(i%st===0||i===h.length-1)s+='<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="var(--mut)">'+dl(x.date)+'</text>'});
+  return s+'</svg>'}
+
+function editor(p,idx){
+  return '<div class="pad"><div class="cap">UPDATE TARGET PRICE</div>'
+  +'<label style="margin-top:0">Variant label (optional)</label><input id="v'+idx+'" value="'+esc(p.variant||"")+'" placeholder="e.g. 6TB, Black">'
+  +'<div class="pre"><span>'+esc(cur||"#")+'</span><input id="tg'+idx+'" type="number" step="0.01" inputmode="decimal" placeholder="Enter target price" value="'+(p.target==null?"":p.target)+'"></div>'
+  +'<div class="row"><button data-s="'+idx+'">Save Target</button><button class="rm" data-r="'+idx+'">Remove</button></div>'
+  +(/^https?:\/\//.test(p.url)?'<div style="margin-top:12px"><a href="'+esc(p.url)+'" target="_blank" rel="noopener">Open on Lazada ↗</a></div>':'')+'</div>'}
 
 function render(){
-  var f=function(n){return cur+Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})},out="";
+  var out="";
   prods.forEach(function(p,idx){
-    var rec=db.products[p.id],h=rec&&rec.history||[],btn='<span><button class="g" data-t="'+idx+'">Edit target</button> <button class="d" data-d="'+idx+'">Delete</button></span>',
-    link=/^https?:\/\//.test(p.url)?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener">Open on Lazada ↗</a>':'<span></span>';
-    if(!h.length){out+='<div class="card"><div class="top"><div class="name">'+esc(p.name)+'</div><span class="badge">Waiting</span></div><div class="small" style="margin:8px 0">No price yet. Tap “Check now” or wait for the daily check. Target '+f(p.target)+'</div><div class="top">'+link+btn+'</div></div>';return}
-    var it={target:p.target,history:h},l=h[h.length-1],pr=h[h.length-2],d=pr?l.price-pr.price:0,hit=l.price<=p.target,low=Math.min.apply(null,h.map(function(x){return x.price}));
-    out+='<div class="card"><div class="top"><div class="name">'+esc(p.name)+'</div><span class="badge '+(hit?'hit':'')+'">'+(hit?'Target reached':'Waiting')+'</span></div>'
-    +'<div class="price">'+f(l.price)+'</div><div class="small '+(d<0?'dn':d>0?'up':'')+'">'+(pr?(d<0?'▼ ':d>0?'▲ ':'– ')+f(Math.abs(d))+' vs previous':'First entry')+'</div>'
-    +'<div class="small">Target '+f(p.target)+' · Lowest '+f(low)+' · '+h.length+' days</div>'+chart(it)+'<div class="top">'+link+btn+'</div></div>'});
-  $("list").innerHTML=out||'<div class="card small">No products yet. Add one above.</div>';
-  $("upd").textContent=db.updated?"Last checked "+db.updated.replace("T"," "):"Not checked yet";
-}
+    var rec=db.products[p.id],h=rec&&rec.history||[],head='<div class="pad top"><div><div class="name">'+esc(p.name)+'</div>'+(p.variant?'<span class="chip">'+esc(p.variant)+'</span>':'')+'</div>';
+    if(!h.length){out+='<div class="card">'+head+'</div><div class="pad small" style="padding-top:0">No price yet. Tap “Check now” or wait for the daily check.</div>'+editor(p,idx)+'</div>';return}
+    var pr=h.map(function(x){return x.price}),l=h[h.length-1],prev=h[h.length-2],d=prev?l.price-prev.price:0,hit=p.target!=null&&l.price<=p.target;
+    out+='<div class="card">'+head+(hit?'<span class="badge">Target reached</span>':'')+'</div>'
+    +'<div class="stats"><div><small>Current</small><b>'+f(l.price)+'</b></div><div><small>Target</small><b style="color:var(--line)">'+(p.target==null?'—':f(p.target))+'</b></div><div><small>Lowest</small><b style="color:var(--ok)">'+f(Math.min.apply(null,pr))+'</b></div><div><small>Highest</small><b style="color:var(--bad)">'+f(Math.max.apply(null,pr))+'</b></div></div>'
+    +'<div class="pad">'+chart(p,h,idx)+(prev?'<div class="small '+(d<0?'dn':d>0?'up':'')+'">'+(d<0?'▼ ':d>0?'▲ ':'– ')+f(Math.abs(d))+' vs previous check</div>':'')+'</div>'
+    +'<div style="border-top:1px solid var(--bd)">'+editor(p,idx)+'</div></div>'});
+  $("list").innerHTML=out||'<div class="card pad small">No products yet. Add one above.</div>';
+  $("upd").textContent=db.updated?"Last checked "+db.updated.replace("T"," "):"Not checked yet"}
 
 async function load(){
   try{
@@ -101,12 +130,12 @@ $("sv").onclick=function(){cfg.token=$("tok").value.trim();cfg.owner=$("own").va
   try{localStorage.setItem("lzd-cfg",JSON.stringify(cfg))}catch(e){}msg("Settings saved.",true);load()};
 $("add").onclick=async function(){
   if(!need())return;
-  var n=$("n").value.trim(),u=$("u").value.trim(),t=parseFloat($("t").value);
-  if(!n||!/^https?:\/\//.test(u)||!(t>0)){msg("Enter a name, a full Lazada link (starting with https://) and a target price.");return}
+  var n=$("n").value.trim(),u=$("u").value.trim(),vr=$("vr").value.trim(),t=parseFloat($("t").value),tOk=$("t").value.trim()===""||t>0;
+  if(!n||!/^https?:\/\//.test(u)||!tOk){msg("Enter a name and a full Lazada link (starting with https://). A target price, if set, must be above 0.");return}
   var id=n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30)+"-"+Math.random().toString(36).slice(2,6);
   this.disabled=true;
-  try{await mutate(function(d){d.products.push({id:id,name:n,url:u,target:t})},"Add "+n);
-    ["n","u","t"].forEach(function(i){$(i).value=""});render();
+  try{await mutate(function(d){var o={id:id,name:n,url:u,target:t>0?t:null};if(vr)o.variant=vr;d.products.push(o)},"Add "+n);
+    ["n","u","vr","t"].forEach(function(i){$(i).value=""});render();
     try{await runCheck();msg("Added. Checking the price now; refresh in about 3 minutes.",true)}
     catch(e){msg("Added, but couldn’t start a check ("+e.message+"). It will run at the next daily check.",true)}
   }catch(e){msg("Couldn’t add: "+e.message)}
@@ -114,9 +143,10 @@ $("add").onclick=async function(){
 $("chk").onclick=async function(){if(!need())return;this.disabled=true;
   try{await runCheck();msg("Check started. Refresh in about 3 minutes.",true)}catch(e){msg("Couldn’t start check: "+e.message)}this.disabled=false};
 $("list").onclick=async function(e){var b=e.target.closest("button");if(!b||!need())return;
-  if(b.dataset.d!==undefined){var p=prods[+b.dataset.d];if(!confirm("Delete "+p.name+"?"))return;
-    try{await mutate(function(d){d.products=d.products.filter(function(x){return x.id!==p.id})},"Remove "+p.name);render();msg("Deleted.",true)}catch(x){msg("Couldn’t delete: "+x.message)}}
-  else if(b.dataset.t!==undefined){var q=prods[+b.dataset.t],v=parseFloat(prompt("New target price",q.target));if(!(v>0))return;
-    try{await mutate(function(d){d.products.forEach(function(x){if(x.id===q.id)x.target=v})},"Update target for "+q.name);render();msg("Target updated.",true)}catch(x){msg("Couldn’t update: "+x.message)}}};
+  if(b.dataset.r!==undefined){var p=prods[+b.dataset.r];if(!confirm("Remove "+p.name+"?"))return;
+    try{await mutate(function(d){d.products=d.products.filter(function(x){return x.id!==p.id})},"Remove "+p.name);render();msg("Removed.",true)}catch(x){msg("Couldn’t remove: "+x.message)}}
+  else if(b.dataset.s!==undefined){var i=+b.dataset.s,q=prods[i],raw=$("tg"+i).value.trim(),v=raw===""?null:parseFloat(raw),vl=$("v"+i).value.trim();
+    if(v!==null&&!(v>0)){msg("Target price must be above 0, or leave it blank for none.");return}
+    try{await mutate(function(d){d.products.forEach(function(x){if(x.id===q.id){x.target=v;if(vl)x.variant=vl;else delete x.variant}})},"Update "+q.name);render();msg("Saved.",true)}catch(x){msg("Couldn’t save: "+x.message)}}};
 load();
 </script></body></html>

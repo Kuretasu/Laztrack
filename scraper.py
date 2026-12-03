@@ -119,7 +119,7 @@ def main():
         browser = pw.chromium.launch(**launch)
         for p in cfg["products"]:
             rec = db["products"].setdefault(p["id"], {"history": []})
-            rec.update(name=p["name"], url=p["url"], target=p["target"])
+            rec.update(name=p["name"], url=p["url"], target=p.get("target"), variant=p.get("variant"))
             print("Checking", p["name"])
             price = fetch_price(browser, p["url"])
             if price is None:
@@ -135,11 +135,13 @@ def main():
                 hist.append({"date": TODAY, "price": price})
             print(f"  {price} (previous {prev})")
 
-            line = f"{p['name']}\n{cur}{price:,.2f}"
+            tg = p.get("target")
+            label = p["name"] + (f" ({p['variant']})" if p.get("variant") else "")
+            line = f"{label}\n{cur}{price:,.2f}"
             if prev is not None and price < prev:
                 telegram(f"📉 Price drop!\n{line} (was {cur}{prev:,.2f})\n{p['url']}")
-            elif price <= p["target"] and (prev is None or prev > p["target"]):
-                telegram(f"🎯 Target reached!\n{line} (target {cur}{p['target']:,.2f})\n{p['url']}")
+            elif tg is not None and price <= tg and (prev is None or prev > tg):
+                telegram(f"🎯 Target reached!\n{line} (target {cur}{tg:,.2f})\n{p['url']}")
         browser.close()
 
     # drop products removed from products.json
