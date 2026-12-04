@@ -5,6 +5,9 @@ on:
   workflow_dispatch: {}    # lets you run it manually from the Actions tab
 permissions:
   contents: write
+concurrency:
+  group: price-check       # runs wait in line instead of overlapping
+  cancel-in-progress: false
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -28,4 +31,10 @@ jobs:
           git config user.name "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
           git add data/prices.json
-          git diff --staged --quiet || (git commit -m "Update prices $(date -u +%F)" && git push)
+          if git diff --staged --quiet; then exit 0; fi
+          git commit -m "Update prices $(date -u +%F)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1

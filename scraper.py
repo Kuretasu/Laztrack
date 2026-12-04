@@ -1,10 +1,11 @@
 """Daily Lazada price logger. Reads products.json, writes data/prices.json,
 sends a Telegram message on price drops / target reached / scrape failures."""
-import json, os, re, sys, urllib.parse, urllib.request
+import json, os, random, re, sys, time, urllib.parse, urllib.request
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from playwright.sync_api import sync_playwright
 
+sys.stdout.reconfigure(line_buffering=True)
 TZ = ZoneInfo(os.getenv("TZ_NAME", "Asia/Manila"))  # change to match your country
 TODAY = datetime.now(TZ).strftime("%Y-%m-%d")
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -73,7 +74,7 @@ def extract_price(page):
 
 
 def fetch_price(browser, url, tries=3):
-    for _ in range(tries):
+    for n in range(1, tries + 1):
         ctx = browser.new_context(user_agent=UA, locale="en-US", viewport={"width": 1280, "height": 900})
         page = ctx.new_page()
         try:
@@ -82,10 +83,16 @@ def fetch_price(browser, url, tries=3):
             price = extract_price(page)
             if price:
                 return price
+            try:
+                body = page.inner_text("body")[:160].replace("\n", " ")
+            except Exception:
+                body = ""
+            print(f"  attempt {n}: no price found. page title: {page.title()!r} | text: {body!r}")
         except Exception as e:
-            print("  attempt failed:", e)
+            print(f"  attempt {n} failed: {e}")
         finally:
             ctx.close()
+        time.sleep(3)
     return None
 
 
@@ -110,6 +117,7 @@ def main():
     db["currency"] = cfg.get("currency", "")
     cur = db["currency"]
     failures = 0
+    failed_names = []
 
     launch = {"headless": True}
     if os.getenv("PROXY_URL"):
@@ -117,14 +125,16 @@ def main():
 
     with sync_playwright() as pw:
         browser = pw.chromium.launch(**launch)
-        for p in cfg["products"]:
+        for n, p in enumerate(cfg["products"]):
+            if n:
+                time.sleep(random.uniform(6, 12))  # be polite, avoid hammering Lazada
             rec = db["products"].setdefault(p["id"], {"history": []})
             rec.update(name=p["name"], url=p["url"], target=p.get("target"), variant=p.get("variant"))
             print("Checking", p["name"])
             price = fetch_price(browser, p["url"])
             if price is None:
                 failures += 1
-                telegram(f"⚠️ Couldn't read the price for {p['name']}. Lazada may have changed its page or blocked the bot.")
+                failed_names.append(p["name"])
                 continue
             hist = rec["history"]
             prev = hist[-1]["price"] if hist else None
@@ -143,6 +153,11 @@ def main():
             elif tg is not None and price <= tg and (prev is None or prev > tg):
                 telegram(f"🎯 Target reached!\n{line} (target {cur}{tg:,.2f})\n{p['url']}")
         browser.close()
+
+    if failed_names:
+        telegram("⚠️ Couldn't read the price for " + str(len(failed_names)) + " product(s):\n- "
+                 + "\n- ".join(failed_names)
+                 + "\nLazada may have changed its page or blocked the bot.")
 
     # drop products removed from products.json
     ids = {p["id"] for p in cfg["products"]}
