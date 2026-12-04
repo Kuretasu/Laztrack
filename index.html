@@ -12,6 +12,7 @@ main{max-width:600px;margin:0 auto;padding:12px}h1{font-size:18px;margin:0}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:10px 12px}
 .nm{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}.nm b{font-size:15px;overflow-wrap:anywhere}
 .chip{font-size:11px;padding:1px 8px;border-radius:99px;background:var(--inp);border:1px solid var(--bd);color:var(--mut)}
+.drop{font-size:11px;padding:1px 8px;border-radius:99px;font-weight:700;border:1px solid var(--ok);color:var(--ok);white-space:nowrap}
 .badge{font-size:11px;padding:1px 8px;border-radius:99px;font-weight:700;background:var(--ok);color:#06210f;white-space:nowrap}
 .ic{display:flex;gap:2px;flex-shrink:0}
 .ic button,.ic a{background:transparent;border:0;color:var(--mut);padding:6px;border-radius:8px;display:flex;cursor:pointer;line-height:0}
@@ -55,7 +56,7 @@ details[open] summary{border-bottom:1px solid var(--bd)}details>div{padding:2px 
 <div class="small" style="margin-top:6px">For a specific variant, select it on Lazada first and paste that page’s link.</div></div></details>
 <div id="list"></div></main>
 <script>
-var cfg={token:"",owner:"",repo:""},prods=[],db={products:{}},cur="",editing={};
+var cfg={token:"",owner:"",repo:""},prods=[],db={products:{}},cur="",editing={},charts={};
 (function(){var h=location.hostname.split("."),p=location.pathname.split("/").filter(Boolean);
 if(/github\.io$/.test(location.hostname)){cfg.owner=h[0];cfg.repo=p[0]||""}
 try{var s=JSON.parse(localStorage.getItem("lzd-cfg")||"{}");for(var k in s)if(s[k])cfg[k]=s[k]}catch(e){}})();
@@ -67,7 +68,7 @@ function b64e(s){var a=new TextEncoder().encode(s),b="";a.forEach(function(x){b+
 function f(n){return cur+Number(n).toLocaleString(undefined,{maximumFractionDigits:2})}
 function dl(d){return new Date(d+"T00:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"})}
 function newId(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30)+"-"+Math.random().toString(36).slice(2,6)}
-var IC={pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>',
+var IC={chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>',pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>',
 trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>',
 ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>'};
 async function gh(path,method,body){
@@ -116,16 +117,16 @@ function editor(p,idx){
 function render(){
   var out="";
   prods.forEach(function(p,idx){
-    var rec=db.products[p.id],h=rec&&rec.history||[],hit=h.length&&p.target!=null&&h[h.length-1].price<=p.target;
-    var head='<div class="hd"><div class="nm"><b>'+esc(p.name)+'</b>'+(p.variant?'<span class="chip">'+esc(p.variant)+'</span>':'')+(hit?'<span class="badge">Target reached</span>':'')+'</div>'
-      +'<div class="ic">'+(/^https?:\/\//.test(p.url)?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener" title="Open on Lazada" aria-label="Open on Lazada">'+IC.ext+'</a>':'')
+    var rec=db.products[p.id],h=rec&&rec.history||[],l=h[h.length-1],prev=h[h.length-2],d=prev?l.price-prev.price:0,hit=h.length&&p.target!=null&&l.price<=p.target;
+    var head='<div class="hd"><div class="nm"><b>'+esc(p.name)+'</b>'+(p.variant?'<span class="chip">'+esc(p.variant)+'</span>':'')+(d<0?'<span class="drop" title="Lower than the previous check">▼ '+f(-d)+'</span>':'')+(hit?'<span class="badge">Target reached</span>':'')+'</div>'
+      +'<div class="ic">'+(h.length?'<button data-a="chart" data-i="'+idx+'" title="Graph" aria-label="Toggle graph"'+(charts[p.id]?' style="color:var(--line)"':'')+'>'+IC.chart+'</button>':'')+(/^https?:\/\//.test(p.url)?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener" title="Open on Lazada" aria-label="Open on Lazada">'+IC.ext+'</a>':'')
       +'<button data-a="edit" data-i="'+idx+'" title="Edit" aria-label="Edit">'+IC.pen+'</button>'
       +'<button class="del" data-a="del" data-i="'+idx+'" title="Remove" aria-label="Remove">'+IC.trash+'</button></div></div>';
     var body="";
     if(!h.length)body='<div class="pad small" style="padding-top:0">No price yet. Tap “Check now” or wait for the daily check.'+(p.target!=null?' Target '+f(p.target)+'.':'')+'</div>';
-    else{var pr=h.map(function(x){return x.price}),l=h[h.length-1],prev=h[h.length-2],d=prev?l.price-prev.price:0;
+    else{var pr=h.map(function(x){return x.price});
       body='<div class="stats"><div><small>Current</small><b>'+f(l.price)+'</b></div><div><small>Target</small><b style="color:var(--line)">'+(p.target==null?'—':f(p.target))+'</b></div><div><small>Lowest</small><b style="color:var(--ok)">'+f(Math.min.apply(null,pr))+'</b></div><div><small>Highest</small><b style="color:var(--bad)">'+f(Math.max.apply(null,pr))+'</b></div></div>'
-      +'<div style="padding:6px 8px 4px">'+chart(p,h,idx)+(prev?'<div class="small '+(d<0?'dn':d>0?'up':'')+'" style="padding:0 4px 4px">'+(d<0?'▼ ':d>0?'▲ ':'– ')+f(Math.abs(d))+' vs previous check</div>':'')+'</div>'}
+      +(charts[p.id]?'<div style="padding:6px 8px 4px">'+chart(p,h,idx)+(prev?'<div class="small '+(d<0?'dn':d>0?'up':'')+'" style="padding:0 4px 4px">'+(d<0?'▼ ':d>0?'▲ ':'– ')+f(Math.abs(d))+' vs previous check</div>':'')+'</div>':'')}
     out+='<div class="card">'+head+(editing[p.id]?editor(p,idx):"")+body+'</div>'});
   $("list").innerHTML=out||'<div class="card pad small">No products yet. Open “Add product” above.</div>';
   $("upd").textContent=db.updated?"Last checked "+db.updated.replace("T"," "):"Not checked yet"}
@@ -157,6 +158,7 @@ $("chk").onclick=async function(){if(!need())return;this.disabled=true;
   try{await runCheck();msg("Check started. Refresh in about 3 minutes.",true)}catch(e){msg("Couldn’t start check: "+e.message)}this.disabled=false};
 $("list").onclick=async function(e){var b=e.target.closest("button");if(!b||!b.dataset.a)return;
   var i=+b.dataset.i,p=prods[i],a=b.dataset.a;
+  if(a==="chart"){charts[p.id]=!charts[p.id];render();return}
   if(a==="edit"){editing[p.id]=!editing[p.id];render();return}
   if(a==="cancel"){delete editing[p.id];render();return}
   if(!need())return;

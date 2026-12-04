@@ -1,6 +1,12 @@
 """Daily Lazada price logger. Reads products.json, writes data/prices.json,
-sends a Telegram message on price drops / target reached / scrape failures."""
-import json, os, random, re, sys, time, urllib.parse, urllib.request
+sends a Telegram message on price drops / target reached / scrape failures.
+
+Two ways to run it:
+  * GitHub Actions (default): reads/writes the files in the checked-out repo.
+  * Remote mode (e.g. from a NAS): set GH_REPO="owner/repo" and GH_TOKEN, and it
+    reads products.json and saves data/prices.json straight through GitHub's API,
+    so nothing needs to be cloned."""
+import base64, json, os, random, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from playwright.sync_api import sync_playwright
@@ -108,18 +114,67 @@ def telegram(msg):
         print("telegram error:", e)
 
 
-def main():
-    cfg = json.load(open("products.json", encoding="utf-8"))
+GH_REPO, GH_TOKEN = os.getenv("GH_REPO"), os.getenv("GH_TOKEN")
+REMOTE = bool(GH_REPO and GH_TOKEN)
+
+
+def gh_api(path, method="GET", body=None):
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{GH_REPO}{path}", method=method,
+        data=json.dumps(body).encode() if body else None,
+        headers={"Authorization": "Bearer " + GH_TOKEN, "Accept": "application/vnd.github+json",
+                 "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def read_remote(path):
     try:
-        db = json.load(open("data/prices.json", encoding="utf-8"))
-    except Exception:
-        db = {"products": {}}
+        f = gh_api("/contents/" + path)
+        return json.loads(base64.b64decode(f["content"]).decode("utf-8")), f["sha"]
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None, None
+        raise
+
+
+def write_remote(path, obj, sha):
+    content = base64.b64encode((json.dumps(obj, indent=1, ensure_ascii=False) + "\n").encode()).decode()
+    for attempt in range(2):
+        body = {"message": f"Update prices {TODAY}", "content": content}
+        if sha:
+            body["sha"] = sha
+        try:
+            gh_api("/contents/" + path, "PUT", body)
+            return
+        except urllib.error.HTTPError as e:
+            if attempt == 0 and e.code in (409, 422):
+                _, sha = read_remote(path)  # file changed meanwhile; retry once
+                continue
+            raise
+
+
+def main():
+    sha = None
+    if REMOTE:
+        cfg, _ = read_remote("products.json")
+        db, sha = read_remote("data/prices.json")
+        if cfg is None:
+            sys.exit("Couldn't find products.json in " + GH_REPO)
+        db = db or {"products": {}}
+    else:
+        cfg = json.load(open("products.json", encoding="utf-8"))
+        try:
+            db = json.load(open("data/prices.json", encoding="utf-8"))
+        except Exception:
+            db = {"products": {}}
     db["currency"] = cfg.get("currency", "")
     cur = db["currency"]
     failures = 0
     failed_names = []
 
-    launch = {"headless": True}
+    # low-memory flags help on small devices like a 1 GB NAS
+    launch = {"headless": True, "args": ["--disable-dev-shm-usage", "--disable-gpu"]}
     if os.getenv("PROXY_URL"):
         launch["proxy"] = {"server": os.environ["PROXY_URL"]}
 
@@ -138,6 +193,7 @@ def main():
                 continue
             hist = rec["history"]
             prev = hist[-1]["price"] if hist else None
+            unchanged_today = bool(hist) and hist[-1]["date"] == TODAY and hist[-1]["price"] == price
             if hist and hist[-1]["date"] == TODAY:
                 prev = hist[-2]["price"] if len(hist) > 1 else None
                 hist[-1]["price"] = price
@@ -148,8 +204,11 @@ def main():
             tg = p.get("target")
             label = p["name"] + (f" ({p['variant']})" if p.get("variant") else "")
             line = f"{label}\n{cur}{price:,.2f}"
-            if prev is not None and price < prev:
-                telegram(f"📉 Price drop!\n{line} (was {cur}{prev:,.2f})\n{p['url']}")
+            if unchanged_today:
+                pass  # already alerted on this price today
+            elif prev is not None and price < prev:
+                drop = prev - price
+                telegram(f"📉 Price drop! -{cur}{drop:,.2f} (-{drop / prev * 100:.1f}%)\n{line} (was {cur}{prev:,.2f})\n{p['url']}")
             elif tg is not None and price <= tg and (prev is None or prev > tg):
                 telegram(f"🎯 Target reached!\n{line} (target {cur}{tg:,.2f})\n{p['url']}")
         browser.close()
@@ -163,8 +222,11 @@ def main():
     ids = {p["id"] for p in cfg["products"]}
     db["products"] = {k: v for k, v in db["products"].items() if k in ids}
     db["updated"] = datetime.now(TZ).isoformat(timespec="minutes")
-    os.makedirs("data", exist_ok=True)
-    json.dump(db, open("data/prices.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    if REMOTE:
+        write_remote("data/prices.json", db, sha)
+    else:
+        os.makedirs("data", exist_ok=True)
+        json.dump(db, open("data/prices.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     sys.exit(1 if failures == len(cfg["products"]) and failures else 0)
 
 
