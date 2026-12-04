@@ -5,51 +5,57 @@
 <style>
 :root{--bg:#0c0c14;--card:#12121c;--inp:#171726;--bd:#23233a;--tx:#f2f2fa;--mut:#7d7d9a;--line:#5b7cf0;--acc:#f59e42;--ok:#3ddc7a;--bad:#f0586b}
 @media (prefers-color-scheme:light){:root{--bg:#f4f5fb;--card:#fff;--inp:#f4f5fb;--bd:#e1e2ee;--tx:#1b1b2f;--mut:#6b6b80;--line:#3f5fe0;--acc:#e8650f;--ok:#12994f;--bad:#d23a4c}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,sans-serif}
-main{max-width:600px;margin:0 auto;padding:16px}h1{font-size:20px;margin:0}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;margin:14px 0;overflow:hidden}
-.pad{padding:14px}.top{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.name{font-weight:700;font-size:16px}.chip{display:inline-block;margin-top:4px;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--inp);border:1px solid var(--bd);color:var(--mut)}
-.badge{font-size:12px;padding:3px 9px;border-radius:99px;font-weight:700;background:var(--ok);color:#06210f;white-space:nowrap}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.35 system-ui,sans-serif}
+main{max-width:600px;margin:0 auto;padding:12px}h1{font-size:18px;margin:0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin:10px 0;overflow:hidden}
+.pad{padding:10px 12px}.top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:10px 12px}
+.nm{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}.nm b{font-size:15px;overflow-wrap:anywhere}
+.chip{font-size:11px;padding:1px 8px;border-radius:99px;background:var(--inp);border:1px solid var(--bd);color:var(--mut)}
+.badge{font-size:11px;padding:1px 8px;border-radius:99px;font-weight:700;background:var(--ok);color:#06210f;white-space:nowrap}
+.ic{display:flex;gap:2px;flex-shrink:0}
+.ic button,.ic a{background:transparent;border:0;color:var(--mut);padding:6px;border-radius:8px;display:flex;cursor:pointer;line-height:0}
+.ic button:hover,.ic a:hover{background:var(--inp);color:var(--tx)}.ic .del:hover{color:var(--bad)}
+.ic svg{width:18px;height:18px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
-.stats div{padding:12px 4px;text-align:center;border-right:1px solid var(--bd)}.stats div:last-child{border:0}
-.stats small{display:block;font-size:10px;letter-spacing:.08em;color:var(--mut);text-transform:uppercase;margin-bottom:4px}
-.stats b{font-size:15px}
-.cap{font-size:11px;letter-spacing:.1em;color:var(--mut);font-weight:700;margin-bottom:6px}
-.small{font-size:12px;color:var(--mut)}a{color:var(--acc)}svg{width:100%;height:auto;display:block}
+.stats div{padding:7px 2px;text-align:center;border-right:1px solid var(--bd)}.stats div:last-child{border:0}
+.stats small{display:block;font-size:9px;letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
+.stats b{font-size:13px}
+.cap{font-size:11px;letter-spacing:.1em;color:var(--mut);font-weight:700}
+.small{font-size:12px;color:var(--mut)}svg.ch{width:100%;height:auto;display:block}
 .dn{color:var(--ok)}.up{color:var(--bad)}
-input{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--inp);color:var(--tx);font:inherit;margin-top:4px}
-label{font-size:13px;color:var(--mut);display:block;margin-top:10px}
-.pre{display:flex;margin-top:10px;border:1px solid var(--bd);border-radius:10px;background:var(--inp);overflow:hidden}
-.pre span{padding:12px 14px;color:var(--mut);border-right:1px solid var(--bd);font-weight:700}
-.pre input{border:0;margin:0;border-radius:0;background:transparent}
-button{border:0;border-radius:10px;padding:12px 14px;background:var(--line);color:#fff;font:inherit;font-weight:700;cursor:pointer}
-button.g{background:transparent;color:var(--mut);border:1px solid var(--bd);font-weight:500}
-button.rm{background:rgba(240,88,107,.15);color:var(--bad);border:1px solid var(--bad)}button:disabled{opacity:.5}
-.row{display:flex;gap:10px;margin-top:12px}.row>*{flex:1}summary{cursor:pointer;font-weight:600}
-#msg{padding:10px;border-radius:10px;margin:10px 0;display:none;font-size:14px;color:#fff}
+input{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--inp);color:var(--tx);font:inherit;margin-top:3px}
+label{font-size:12px;color:var(--mut);display:block;margin-top:8px}
+.ed{padding:2px 12px 12px;border-top:1px solid var(--bd);background:var(--card)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button.b{border:0;border-radius:8px;padding:9px 12px;background:var(--line);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+button.b.g{background:transparent;color:var(--mut);border:1px solid var(--bd);font-weight:500}button.b:disabled{opacity:.5}
+.row{display:flex;gap:8px;margin-top:10px}.row>*{flex:1}
+summary{cursor:pointer;font-weight:600;padding:10px 12px;list-style:none}summary::-webkit-details-marker{display:none}
+details[open] summary{border-bottom:1px solid var(--bd)}details>div{padding:2px 12px 12px}
+#msg{padding:8px 10px;border-radius:8px;margin:8px 0;display:none;font-size:13px;color:#fff}
 #msg.ok{display:block;background:#13a05b}#msg.err{display:block;background:#d23a4c}
 </style></head><body><main>
 <div class="top"><div><h1>Lazada Price Tracker</h1><div class="small" id="upd">Loading…</div></div>
-<button class="g" id="chk">Check now</button></div>
+<button class="b g" id="chk">Check now</button></div>
 <div id="msg"></div>
 
-<details class="card pad" id="setup"><summary>Settings (one-time)</summary>
+<details class="card" id="setup"><summary>⚙ Settings (one-time)</summary><div>
 <label>GitHub token</label><input id="tok" type="password" placeholder="github_pat_..." autocomplete="off">
-<div class="row"><div><label>GitHub username</label><input id="own"></div><div><label>Repository name</label><input id="rep"></div></div>
-<div class="row"><button id="sv">Save settings</button></div>
-<div class="small" style="margin-top:8px">The token stays in this browser only. Without it you can view prices but not change products.</div></details>
+<div class="g2"><div><label>GitHub username</label><input id="own"></div><div><label>Repository name</label><input id="rep"></div></div>
+<div class="row"><button class="b" id="sv">Save settings</button></div>
+<div class="small" style="margin-top:6px">The token stays in this browser only.</div></div></details>
 
-<div class="card pad"><div class="cap">ADD PRODUCT</div>
+<details class="card" id="addbox"><summary>＋ Add product</summary><div>
 <label>Name</label><input id="n" placeholder="e.g. External hard drive">
 <label>Lazada link</label><input id="u" placeholder="https://www.lazada..." inputmode="url">
-<label>Variant label (optional)</label><input id="vr" placeholder="e.g. 6TB, Black">
-<label>Target price (optional)</label><input id="t" type="number" step="0.01" inputmode="decimal" placeholder="Enter target price">
-<div class="row"><button id="add">Add product</button></div>
-<div class="small" style="margin-top:8px">For a specific variant (colour, size, storage), select it on Lazada first and paste that page’s link.</div></div>
+<div class="g2"><div><label>Variant (optional)</label><input id="vr" placeholder="e.g. 6TB, Black"></div>
+<div><label>Target price (optional)</label><input id="t" type="number" step="0.01" inputmode="decimal"></div></div>
+<div class="row"><button class="b" id="add">Add product</button></div>
+<div class="small" style="margin-top:6px">For a specific variant, select it on Lazada first and paste that page’s link.</div></div></details>
 <div id="list"></div></main>
 <script>
-var cfg={token:"",owner:"",repo:""},prods=[],db={products:{}},cur="";
+var cfg={token:"",owner:"",repo:""},prods=[],db={products:{}},cur="",editing={};
 (function(){var h=location.hostname.split("."),p=location.pathname.split("/").filter(Boolean);
 if(/github\.io$/.test(location.hostname)){cfg.owner=h[0];cfg.repo=p[0]||""}
 try{var s=JSON.parse(localStorage.getItem("lzd-cfg")||"{}");for(var k in s)if(s[k])cfg[k]=s[k]}catch(e){}})();
@@ -60,6 +66,10 @@ function b64d(s){var b=atob(s.replace(/\s/g,"")),a=new Uint8Array(b.length);for(
 function b64e(s){var a=new TextEncoder().encode(s),b="";a.forEach(function(x){b+=String.fromCharCode(x)});return btoa(b)}
 function f(n){return cur+Number(n).toLocaleString(undefined,{maximumFractionDigits:2})}
 function dl(d){return new Date(d+"T00:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"})}
+function newId(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30)+"-"+Math.random().toString(36).slice(2,6)}
+var IC={pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>',
+trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>',
+ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>'};
 async function gh(path,method,body){
   var r=await fetch("https://api.github.com"+path,{method:method||"GET",headers:{Authorization:"Bearer "+cfg.token,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
   if(!r.ok){var t="";try{t=(await r.json()).message}catch(e){}throw new Error(r.status+" "+t)}
@@ -74,46 +84,50 @@ async function runCheck(){var info=await gh(R());await gh(R()+"/actions/workflow
 function need(){if(!cfg.token||!cfg.owner||!cfg.repo){$("setup").open=true;msg("Add your GitHub token in Settings first.");return false}return true}
 
 function chart(p,h,idx){
-  var W=600,H=250,L=74,Rm=18,T=30,B=32,hasT=p.target!=null;
+  var W=600,H=180,L=66,Rm=14,T=22,B=24,hasT=p.target!=null;
   var pr=h.map(function(x){return x.price}),vals=hasT?pr.concat([p.target]):pr.slice();
   var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals);
   if(mn===mx){mn-=1;mx+=1}var pad=(mx-mn)*.12;mn-=pad;mx+=pad;
   function X(i){return h.length===1?(L+W-Rm)/2:L+i*(W-L-Rm)/(h.length-1)}
   function Y(a){return T+(mx-a)*(H-T-B)/(mx-mn)}
-  var s='<svg viewBox="0 0 '+W+' '+H+'"><defs><linearGradient id="g'+idx+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--line);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--line);stop-opacity:.02"/></linearGradient></defs>';
-  for(var g=0;g<5;g++){var a=mn+(mx-mn)*g/4,y=Y(a);
-    s+='<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+y+'" y2="'+y+'" stroke="var(--bd)" stroke-dasharray="3 4"/><text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="var(--mut)">'+cur+Math.round(a).toLocaleString()+'</text>'}
+  var s='<svg class="ch" viewBox="0 0 '+W+' '+H+'"><defs><linearGradient id="g'+idx+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--line);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--line);stop-opacity:.02"/></linearGradient></defs>';
+  for(var g=0;g<4;g++){var a=mn+(mx-mn)*g/3,y=Y(a);
+    s+='<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+y+'" y2="'+y+'" stroke="var(--bd)" stroke-dasharray="3 4"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="var(--mut)">'+cur+Math.round(a).toLocaleString()+'</text>'}
   if(h.length>1){var base=Y(mn);
     s+='<path d="M'+X(0)+','+base+' '+h.map(function(x,i){return"L"+X(i)+","+Y(x.price)}).join(" ")+' L'+X(h.length-1)+','+base+' Z" fill="url(#g'+idx+')"/>';
     s+='<polyline fill="none" stroke="var(--line)" stroke-width="2.5" stroke-linejoin="round" points="'+h.map(function(x,i){return X(i)+","+Y(x.price)}).join(" ")+'"/>'}
-  if(hasT){var ty=Y(p.target);s+='<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+ty+'" y2="'+ty+'" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 4"/><text x="'+(W-Rm)+'" y="'+(ty-6)+'" text-anchor="end" font-size="11" font-weight="700" fill="var(--acc)">Target '+f(p.target)+'</text>'}
+  if(hasT){var ty=Y(p.target);s+='<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+ty+'" y2="'+ty+'" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 4"/><text x="'+(W-Rm)+'" y="'+(ty-5)+'" text-anchor="end" font-size="11" font-weight="700" fill="var(--acc)">Target '+f(p.target)+'</text>'}
   var hi=pr.indexOf(Math.max.apply(null,pr)),lo=pr.indexOf(Math.min.apply(null,pr)),mark=h.length>1&&hi!==lo;
-  h.forEach(function(x,i){if(mark&&(i===hi||i===lo))return;s+='<circle cx="'+X(i)+'" cy="'+Y(x.price)+'" r="4" fill="var(--card)" stroke="var(--line)" stroke-width="2"><title>'+dl(x.date)+': '+f(x.price)+'</title></circle>'});
+  h.forEach(function(x,i){if(mark&&(i===hi||i===lo))return;s+='<circle cx="'+X(i)+'" cy="'+Y(x.price)+'" r="3.5" fill="var(--card)" stroke="var(--line)" stroke-width="2"><title>'+dl(x.date)+': '+f(x.price)+'</title></circle>'});
   function pin(i,col,dy){var x=X(i),y=Y(h[i].price),an=x<L+50?"start":x>W-60?"end":"middle";
-    return '<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+col+'" stroke="var(--card)" stroke-width="2"><title>'+dl(h[i].date)+': '+f(h[i].price)+'</title></circle><text x="'+x+'" y="'+(y+dy)+'" text-anchor="'+an+'" font-size="12" font-weight="700" fill="'+col+'">'+f(h[i].price)+'</text>'}
-  if(mark)s+=pin(hi,"var(--bad)",-13)+pin(lo,"var(--ok)",23);
+    return '<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+col+'" stroke="var(--card)" stroke-width="2"><title>'+dl(h[i].date)+': '+f(h[i].price)+'</title></circle><text x="'+x+'" y="'+(y+dy)+'" text-anchor="'+an+'" font-size="12" font-weight="700" fill="'+col+'">'+f(h[i].price)+'</text>'}
+  if(mark)s+=pin(hi,"var(--bad)",-10)+pin(lo,"var(--ok)",19);
   var st=Math.max(1,Math.ceil(h.length/5));
-  h.forEach(function(x,i){if(i%st===0||i===h.length-1)s+='<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="var(--mut)">'+dl(x.date)+'</text>'});
+  h.forEach(function(x,i){if(i%st===0||i===h.length-1)s+='<text x="'+X(i)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="var(--mut)">'+dl(x.date)+'</text>'});
   return s+'</svg>'}
 
 function editor(p,idx){
-  return '<div class="pad"><div class="cap">UPDATE TARGET PRICE</div>'
-  +'<label style="margin-top:0">Variant label (optional)</label><input id="v'+idx+'" value="'+esc(p.variant||"")+'" placeholder="e.g. 6TB, Black">'
-  +'<div class="pre"><span>'+esc(cur||"#")+'</span><input id="tg'+idx+'" type="number" step="0.01" inputmode="decimal" placeholder="Enter target price" value="'+(p.target==null?"":p.target)+'"></div>'
-  +'<div class="row"><button data-s="'+idx+'">Save Target</button><button class="rm" data-r="'+idx+'">Remove</button></div>'
-  +(/^https?:\/\//.test(p.url)?'<div style="margin-top:12px"><a href="'+esc(p.url)+'" target="_blank" rel="noopener">Open on Lazada ↗</a></div>':'')+'</div>'}
+  return '<div class="ed"><label>Name</label><input id="en'+idx+'" value="'+esc(p.name)+'">'
+  +'<label>Lazada link</label><input id="eu'+idx+'" value="'+esc(p.url)+'" inputmode="url">'
+  +'<div class="g2"><div><label>Variant (optional)</label><input id="ev'+idx+'" value="'+esc(p.variant||"")+'" placeholder="e.g. 6TB, Black"></div>'
+  +'<div><label>Target '+esc(cur)+' (optional)</label><input id="et'+idx+'" type="number" step="0.01" inputmode="decimal" value="'+(p.target==null?"":p.target)+'"></div></div>'
+  +'<div class="row"><button class="b" data-a="save" data-i="'+idx+'">Save</button><button class="b g" data-a="cancel" data-i="'+idx+'">Cancel</button></div></div>'}
 
 function render(){
   var out="";
   prods.forEach(function(p,idx){
-    var rec=db.products[p.id],h=rec&&rec.history||[],head='<div class="pad top"><div><div class="name">'+esc(p.name)+'</div>'+(p.variant?'<span class="chip">'+esc(p.variant)+'</span>':'')+'</div>';
-    if(!h.length){out+='<div class="card">'+head+'</div><div class="pad small" style="padding-top:0">No price yet. Tap “Check now” or wait for the daily check.</div>'+editor(p,idx)+'</div>';return}
-    var pr=h.map(function(x){return x.price}),l=h[h.length-1],prev=h[h.length-2],d=prev?l.price-prev.price:0,hit=p.target!=null&&l.price<=p.target;
-    out+='<div class="card">'+head+(hit?'<span class="badge">Target reached</span>':'')+'</div>'
-    +'<div class="stats"><div><small>Current</small><b>'+f(l.price)+'</b></div><div><small>Target</small><b style="color:var(--line)">'+(p.target==null?'—':f(p.target))+'</b></div><div><small>Lowest</small><b style="color:var(--ok)">'+f(Math.min.apply(null,pr))+'</b></div><div><small>Highest</small><b style="color:var(--bad)">'+f(Math.max.apply(null,pr))+'</b></div></div>'
-    +'<div class="pad">'+chart(p,h,idx)+(prev?'<div class="small '+(d<0?'dn':d>0?'up':'')+'">'+(d<0?'▼ ':d>0?'▲ ':'– ')+f(Math.abs(d))+' vs previous check</div>':'')+'</div>'
-    +'<div style="border-top:1px solid var(--bd)">'+editor(p,idx)+'</div></div>'});
-  $("list").innerHTML=out||'<div class="card pad small">No products yet. Add one above.</div>';
+    var rec=db.products[p.id],h=rec&&rec.history||[],hit=h.length&&p.target!=null&&h[h.length-1].price<=p.target;
+    var head='<div class="hd"><div class="nm"><b>'+esc(p.name)+'</b>'+(p.variant?'<span class="chip">'+esc(p.variant)+'</span>':'')+(hit?'<span class="badge">Target reached</span>':'')+'</div>'
+      +'<div class="ic">'+(/^https?:\/\//.test(p.url)?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener" title="Open on Lazada" aria-label="Open on Lazada">'+IC.ext+'</a>':'')
+      +'<button data-a="edit" data-i="'+idx+'" title="Edit" aria-label="Edit">'+IC.pen+'</button>'
+      +'<button class="del" data-a="del" data-i="'+idx+'" title="Remove" aria-label="Remove">'+IC.trash+'</button></div></div>';
+    var body="";
+    if(!h.length)body='<div class="pad small" style="padding-top:0">No price yet. Tap “Check now” or wait for the daily check.'+(p.target!=null?' Target '+f(p.target)+'.':'')+'</div>';
+    else{var pr=h.map(function(x){return x.price}),l=h[h.length-1],prev=h[h.length-2],d=prev?l.price-prev.price:0;
+      body='<div class="stats"><div><small>Current</small><b>'+f(l.price)+'</b></div><div><small>Target</small><b style="color:var(--line)">'+(p.target==null?'—':f(p.target))+'</b></div><div><small>Lowest</small><b style="color:var(--ok)">'+f(Math.min.apply(null,pr))+'</b></div><div><small>Highest</small><b style="color:var(--bad)">'+f(Math.max.apply(null,pr))+'</b></div></div>'
+      +'<div style="padding:6px 8px 4px">'+chart(p,h,idx)+(prev?'<div class="small '+(d<0?'dn':d>0?'up':'')+'" style="padding:0 4px 4px">'+(d<0?'▼ ':d>0?'▲ ':'– ')+f(Math.abs(d))+' vs previous check</div>':'')+'</div>'}
+    out+='<div class="card">'+head+(editing[p.id]?editor(p,idx):"")+body+'</div>'});
+  $("list").innerHTML=out||'<div class="card pad small">No products yet. Open “Add product” above.</div>';
   $("upd").textContent=db.updated?"Last checked "+db.updated.replace("T"," "):"Not checked yet"}
 
 async function load(){
@@ -127,26 +141,37 @@ async function load(){
 $("tok").value=cfg.token;$("own").value=cfg.owner;$("rep").value=cfg.repo;
 if(!cfg.token)$("setup").open=true;
 $("sv").onclick=function(){cfg.token=$("tok").value.trim();cfg.owner=$("own").value.trim();cfg.repo=$("rep").value.trim();
-  try{localStorage.setItem("lzd-cfg",JSON.stringify(cfg))}catch(e){}msg("Settings saved.",true);load()};
+  try{localStorage.setItem("lzd-cfg",JSON.stringify(cfg))}catch(e){}msg("Settings saved.",true);$("setup").open=false;load()};
 $("add").onclick=async function(){
   if(!need())return;
   var n=$("n").value.trim(),u=$("u").value.trim(),vr=$("vr").value.trim(),t=parseFloat($("t").value),tOk=$("t").value.trim()===""||t>0;
   if(!n||!/^https?:\/\//.test(u)||!tOk){msg("Enter a name and a full Lazada link (starting with https://). A target price, if set, must be above 0.");return}
-  var id=n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30)+"-"+Math.random().toString(36).slice(2,6);
   this.disabled=true;
-  try{await mutate(function(d){var o={id:id,name:n,url:u,target:t>0?t:null};if(vr)o.variant=vr;d.products.push(o)},"Add "+n);
-    ["n","u","vr","t"].forEach(function(i){$(i).value=""});render();
+  try{await mutate(function(d){var o={id:newId(n),name:n,url:u,target:t>0?t:null};if(vr)o.variant=vr;d.products.push(o)},"Add "+n);
+    ["n","u","vr","t"].forEach(function(i){$(i).value=""});$("addbox").open=false;render();
     try{await runCheck();msg("Added. Checking the price now; refresh in about 3 minutes.",true)}
     catch(e){msg("Added, but couldn’t start a check ("+e.message+"). It will run at the next daily check.",true)}
   }catch(e){msg("Couldn’t add: "+e.message)}
   this.disabled=false};
 $("chk").onclick=async function(){if(!need())return;this.disabled=true;
   try{await runCheck();msg("Check started. Refresh in about 3 minutes.",true)}catch(e){msg("Couldn’t start check: "+e.message)}this.disabled=false};
-$("list").onclick=async function(e){var b=e.target.closest("button");if(!b||!need())return;
-  if(b.dataset.r!==undefined){var p=prods[+b.dataset.r];if(!confirm("Remove "+p.name+"?"))return;
+$("list").onclick=async function(e){var b=e.target.closest("button");if(!b||!b.dataset.a)return;
+  var i=+b.dataset.i,p=prods[i],a=b.dataset.a;
+  if(a==="edit"){editing[p.id]=!editing[p.id];render();return}
+  if(a==="cancel"){delete editing[p.id];render();return}
+  if(!need())return;
+  if(a==="del"){if(!confirm("Remove "+p.name+"?"))return;
     try{await mutate(function(d){d.products=d.products.filter(function(x){return x.id!==p.id})},"Remove "+p.name);render();msg("Removed.",true)}catch(x){msg("Couldn’t remove: "+x.message)}}
-  else if(b.dataset.s!==undefined){var i=+b.dataset.s,q=prods[i],raw=$("tg"+i).value.trim(),v=raw===""?null:parseFloat(raw),vl=$("v"+i).value.trim();
+  else if(a==="save"){
+    var n=$("en"+i).value.trim(),u=$("eu"+i).value.trim(),vl=$("ev"+i).value.trim(),raw=$("et"+i).value.trim(),v=raw===""?null:parseFloat(raw);
+    if(!n||!/^https?:\/\//.test(u)){msg("Enter a name and a full Lazada link (starting with https://).");return}
     if(v!==null&&!(v>0)){msg("Target price must be above 0, or leave it blank for none.");return}
-    try{await mutate(function(d){d.products.forEach(function(x){if(x.id===q.id){x.target=v;if(vl)x.variant=vl;else delete x.variant}})},"Update "+q.name);render();msg("Saved.",true)}catch(x){msg("Couldn’t save: "+x.message)}}};
+    var fresh=u!==p.url&&confirm("You changed the link. Start a fresh price history for it?\n\nOK = fresh graph, Cancel = keep the old graph.");
+    var oldId=p.id,nid=fresh?newId(n):oldId;
+    try{await mutate(function(d){d.products.forEach(function(x){if(x.id===oldId){x.id=nid;x.name=n;x.url=u;x.target=v;if(vl)x.variant=vl;else delete x.variant}})},"Update "+n);
+      delete editing[oldId];render();
+      if(fresh){try{await runCheck();msg("Saved. Checking the new link now; refresh in about 3 minutes.",true)}catch(x){msg("Saved. The new link will be checked at the next daily check.",true)}}
+      else msg("Saved.",true)
+    }catch(x){msg("Couldn’t save: "+x.message)}}};
 load();
 </script></body></html>
