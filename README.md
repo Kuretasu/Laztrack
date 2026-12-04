@@ -1,25 +1,120 @@
-# Lazada daily price tracker
+# Lazada price tracker
 
-GitHub Actions runs `scraper.py` every day, logs prices to `data/prices.json`,
-and messages you on Telegram when a price drops or hits your target.
-`index.html` (GitHub Pages) draws the graphs.
+Checks your Lazada products once a day, keeps the price history, shows it on a
+dashboard, and messages you on Telegram when a price drops or hits your target.
 
-## Setup (about 10 minutes)
-1. Create a new GitHub repo and upload everything in this folder.
-2. **Telegram bot:** message @BotFather, send `/newbot`, copy the token.
-   Send any message to your new bot, then open
-   `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy `chat.id`.
-3. Repo → Settings → Secrets and variables → Actions → add
-   `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
-   (Optional: `PROXY_URL` e.g. `http://user:pass@host:port` if Lazada blocks GitHub's IPs.)
-4. Edit `products.json` with your products, currency and target prices.
-5. Repo → Settings → Pages → Deploy from branch → `main` / root. Your dashboard
-   appears at `https://<you>.github.io/<repo>/`.
-6. Actions tab → "Check Lazada prices" → Run workflow to test it.
+- **Daily check:** GitHub Actions runs `scraper.py` every day at 09:00 (Manila time).
+- **Home connection:** the run sends its traffic out through your NAS (a Tailscale
+  exit node), because Lazada blocks GitHub's own servers.
+- **Dashboard:** `index.html`, hosted with GitHub Pages. Add, edit and remove
+  products, see prices, and open a graph per product.
+- **Alerts:** Telegram message on any price drop (with the amount and percentage)
+  and when a price first reaches your target.
+
+## What's in this repo
+
+| File | What it does |
+|---|---|
+| `scraper.py` | Reads each product's price, saves it, sends Telegram alerts |
+| `products.json` | Your product list (the dashboard edits this for you) |
+| `data/prices.json` | Price history, written by the daily run |
+| `index.html` | The dashboard |
+| `.github/workflows/check-prices.yml` | The daily schedule and the NAS connection |
+| `requirements.txt` | Python packages for the scraper |
+
+## Using the dashboard
+
+Open your GitHub Pages link (`https://<your-username>.github.io/<repo-name>/`).
+
+- **Add product:** name, Lazada link, optional variant label, optional target price.
+  For a specific colour or size, select it on Lazada first and paste that page's link.
+- **Graph icon:** shows or hides the price graph for that product.
+- **Pen icon:** edit the name, link, variant label or target price. If you change
+  the link, you can choose to start a fresh price history.
+- **Trash icon:** remove the product.
+- **▼ tag:** the price is lower than the previous check.
+- **Check now:** starts a price check right away.
+
+The graph gets one point per day, so it needs a couple of days to look like a line.
+
+## One-time setup
+
+### 1. GitHub
+1. Create a repository and upload these files. Create the workflow file by hand
+   with **Add file → Create new file**, named `.github/workflows/check-prices.yml`.
+2. **Settings → Pages**: deploy from branch `main`, folder `/ (root)`.
+   On a free account this needs a **public** repo, which means anyone with the link
+   can see your product list and prices.
+
+### 2. Telegram bot
+1. In Telegram, message **@BotFather**, send `/newbot`, and copy the token.
+2. Message your new bot (for example "hi").
+3. Open `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy the number after
+   `"chat":{"id":`. That is your chat ID.
+4. Keep the token private. If it ever leaks, send `/revoke` to @BotFather.
+
+### 3. NAS exit node (Tailscale)
+1. Have Tailscale running on your NAS, and note its `100.` address on the
+   **Machines** page of the Tailscale admin console.
+2. On the NAS (SSH):
+   ```
+   echo 'net.ipv4.ip_forward = 1' | sudo tee -a /etc/sysctl.conf
+   echo 'net.ipv6.conf.all.forwarding = 1' | sudo tee -a /etc/sysctl.conf
+   sudo sysctl -p
+   sudo tailscale set --advertise-exit-node
+   ```
+3. Tailscale admin console → **Machines** → your NAS → **⋯ → Edit route settings** →
+   tick **Use as exit node**.
+4. In **Access controls**, add a tag: `"tagOwners": { "tag:ci": ["autogroup:admin"] }`.
+5. **Settings → Keys → Generate auth key**: reusable on, ephemeral on, tag `tag:ci`.
+   Copy it straight away; it is only shown once.
+
+### 4. GitHub secrets
+**Settings → Secrets and variables → Actions → New repository secret**
+
+| Secret | Value |
+|---|---|
+| `TELEGRAM_BOT_TOKEN` | Your bot token |
+| `TELEGRAM_CHAT_ID` | Your chat ID |
+| `TAILSCALE_AUTHKEY` | The Tailscale auth key from step 3 |
+| `NAS_EXIT_NODE` | Your NAS's `100.` address |
+
+### 5. Dashboard token (to add, edit and remove products from the dashboard)
+1. GitHub profile picture → **Settings → Developer settings → Personal access tokens →
+   Fine-grained tokens → Generate new token**.
+2. Repository access: only this repo. Permissions: **Contents** and **Actions**,
+   both **Read and write**.
+3. Open the dashboard, open **Settings (one-time)**, paste the token, and save.
+   It stays in that browser only.
+
+### 6. Test it
+**Actions → Check Lazada prices → Run workflow.** It takes a few minutes. A green
+check means it worked, and prices appear on the dashboard after a refresh.
+
+## Keeping it running
+
+- **Keep the NAS on** around the daily run time, or that day's run fails.
+- **Renew the Tailscale auth key** before it expires (I believe keys last up to
+  90 days): make a new one and update the `TAILSCALE_AUTHKEY` secret.
+- **After a NAS reboot**, if a run fails at "Route traffic through the NAS", run
+  `sudo sysctl -p` on the NAS again.
+- **Don't run it over and over.** One check a day is enough; many runs in a row may
+  get blocked.
+- **Time zone / run time:** change `cron` and `TZ_NAME` in the workflow file.
+  The cron time is in UTC.
+
+## Troubleshooting
+
+| Problem | What to check |
+|---|---|
+| Red X at "Route traffic through the NAS" | NAS is off, exit node isn't approved, or the auth key expired |
+| "no price found" in the scraper log | Lazada showed a block page; the log prints the page title |
+| Dashboard says "Not checked yet" | No run has finished yet; hard refresh with Ctrl+F5 |
+| Can't add products from the dashboard | Token missing or wrong permissions (Contents and Actions) |
+| No Telegram messages | Check the two Telegram secrets; message your bot once first |
 
 ## Notes
-- Change the run time in `.github/workflows/check-prices.yml` (cron is UTC) and
-  `TZ_NAME` for your country (e.g. `Asia/Kuala_Lumpur`).
-- If you get "couldn't read the price" messages, Lazada changed its page or
-  blocked the runner: add a proxy, or adjust `SELECTORS` in `scraper.py`.
+
 - Scraping may breach Lazada's terms of service. Keep it to a few products, once a day.
+- Lazada can change its pages at any time, which may require adjusting `scraper.py`.
+- Never paste tokens or keys into chats, issues or commits.
