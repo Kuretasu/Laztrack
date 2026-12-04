@@ -18,13 +18,38 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: playwright install --with-deps chromium
+
+      # Join your private Tailscale network
+      - name: Connect to Tailscale
+        uses: tailscale/github-action@v4
+        with:
+          authkey: ${{ secrets.TAILSCALE_AUTHKEY }}
+
+      # Send this run's internet traffic out through your NAS (the exit node)
+      - name: Route traffic through the NAS
+        env:
+          NAS: ${{ secrets.NAS_EXIT_NODE }}
+        run: |
+          direct=$(curl -s --max-time 20 https://api.ipify.org || true)
+          sudo tailscale set --exit-node="$NAS" --exit-node-allow-lan-access=true
+          sleep 5
+          via=$(curl -s --max-time 30 https://api.ipify.org || true)
+          if [ -z "$via" ]; then echo "::error::No internet through the NAS exit node (is the NAS on, and is the exit node approved?)"; exit 1; fi
+          if [ "$via" = "$direct" ]; then echo "::error::Traffic is not going through the NAS"; exit 1; fi
+          echo "Exit node OK: traffic leaves from a different address than GitHub's"
+
       - name: Run scraper
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          PROXY_URL: ${{ secrets.PROXY_URL }}
           TZ_NAME: Asia/Manila
         run: python scraper.py
+
+      # Always go back to a normal connection so the results can be saved
+      - name: Stop using the NAS
+        if: always()
+        run: sudo tailscale set --exit-node= || true
+
       - name: Save history
         if: always()
         run: |
