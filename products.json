@@ -53,8 +53,29 @@
     {
       "id": "anker-solix-c1000-hawc",
       "name": "Anker Solix C1000",
-      "url": "https://www.lazada.com.ph//products/i5407631282-s32417704404.html?spm=a2o42.cart.0.0.6e623e17t58J9k&urlFlag=true&tradePath=%2CcartPriceDrop%2Ccart",
-      "target": null
+      "target": null,
+      "listings": [
+        {
+          "id": "main",
+          "label": "AnkerStore",
+          "url": "https://www.lazada.com.ph//products/i5407631282-s32417704404.html?spm=a2o42.cart.0.0.6e623e17t58J9k&urlFlag=true&tradePath=%2CcartPriceDrop%2Ccart"
+        },
+        {
+          "id": "lzb8ij",
+          "label": "AnkerSolixPrimetech",
+          "url": "https://www.lazada.com.ph/products/pdp-i5386696247.html?spm=a2o4l.searchlist.list.9.76d453d4ba80Ws"
+        },
+        {
+          "id": "ld82u6",
+          "label": "Blade",
+          "url": "https://www.lazada.com.ph/products/pdp-i15562981322.html?spm=a2o4l.searchlist.list.19.76d453d4ba80Ws"
+        },
+        {
+          "id": "lv5lfq",
+          "label": "Urban",
+          "url": "https://www.lazada.com.ph/products/pdp-i15499255704.html?spm=a2o4l.searchlist.list.11.76d453d4ba80Ws"
+        }
+      ]
     },
     {
       "id": "anker-solix-c2000-m458",
