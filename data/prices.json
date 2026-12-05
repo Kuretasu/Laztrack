@@ -21,7 +21,27 @@
       }
      ],
      "url": "https://www.lazada.com.ph/products/seagate-ironwolf-35-256mb-nas-hard-disk-drive-capacity-2tb-4tb-6tb-8tb-10tb-12tb-nas-hdd-seagate-hard-disk-drive-with-3-years-data-recovery-service-i337332088-s27851490300.html?",
-     "label": ""
+     "label": "Seagate"
+    },
+    "lzvhmo": {
+     "history": [
+      {
+       "date": "2026-12-05",
+       "price": 23333.0
+      }
+     ],
+     "url": "https://www.lazada.com.ph/products/seagate-ironwolf-35-256mb-nas-hard-disk-drive-capacity-2tb-4tb-6tb-8tb-10tb-12tb-nas-hdd-seagate-hard-disk-drive-with-3-years-data-recovery-service-i15459613678-s133038524576.html?",
+     "label": "PCWORX"
+    },
+    "lhgcrr": {
+     "history": [
+      {
+       "date": "2026-12-05",
+       "price": 21995.0
+      }
+     ],
+     "url": "https://www.lazada.com.ph/products/pdp-i15550155490.html?spm=a2o4l.searchlist.list.12.2f59314149oKnW",
+     "label": "ITECH"
     }
    }
   },
@@ -42,7 +62,37 @@
       }
      ],
      "url": "https://www.lazada.com.ph//products/i5005481651-s29270255747.html?spm=a2o42.cart.0.0.7b423e17jWdVtr&urlFlag=true&tradePath=%2CcartPriceDrop%2Ccart",
-     "label": ""
+     "label": "GAMEXTREME"
+    },
+    "l1nz0p": {
+     "history": [
+      {
+       "date": "2026-12-05",
+       "price": 6495.0
+      }
+     ],
+     "url": "https://www.lazada.com.ph/products/pdp-i5178921958.html?spm=a2o4l.searchlist.list.6.12d8526dMbe7lY",
+     "label": "WHITEHAUS"
+    },
+    "l029u6": {
+     "history": [
+      {
+       "date": "2026-12-05",
+       "price": 6365.1
+      }
+     ],
+     "url": "https://www.lazada.com.ph/products/pdp-i5005653390.html?spm=a2o4l.searchlist.list.8.12d8526dMbe7lY",
+     "label": "AMAZONNGOOGLE"
+    },
+    "lpg2e2": {
+     "history": [
+      {
+       "date": "2026-12-05",
+       "price": 7990.0
+      }
+     ],
+     "url": "https://www.lazada.com.ph/products/pdp-i5089664175.html?spm=a2o4l.searchlist.list.155.12d8526dMbe7lY",
+     "label": "PIXELPLAY"
     }
    }
   },
@@ -199,7 +249,12 @@
    "target": null,
    "listings": {
     "l0m31v": {
-     "history": [],
+     "history": [
+      {
+       "date": "2026-12-05",
+       "price": 28026.04
+      }
+     ],
      "url": "https://www.lazada.com.ph//products/i337332088-s27851490301.html?spm=a2o42.cart.0.0.6e623e17Mv83Zr&urlFlag=true&tradePath=6000001%2Cpdp%2CcartPriceDrop%2Ccart",
      "label": ""
     }
@@ -207,5 +262,5 @@
   }
  },
  "currency": "₱",
- "updated": "2026-12-05T12:32+08:00"
+ "updated": "2026-12-05T12:58+08:00"
 }
