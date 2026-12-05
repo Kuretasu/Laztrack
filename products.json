@@ -4,8 +4,24 @@
     {
       "id": "6tb-seagate-ironwolf-i3os",
       "name": "6TB seagate ironwolf",
-      "url": "https://www.lazada.com.ph/products/seagate-ironwolf-35-256mb-nas-hard-disk-drive-capacity-2tb-4tb-6tb-8tb-10tb-12tb-nas-hdd-seagate-hard-disk-drive-with-3-years-data-recovery-service-i337332088-s27851490300.html?",
-      "target": 20000
+      "target": 20000,
+      "listings": [
+        {
+          "id": "main",
+          "label": "Seagate",
+          "url": "https://www.lazada.com.ph/products/seagate-ironwolf-35-256mb-nas-hard-disk-drive-capacity-2tb-4tb-6tb-8tb-10tb-12tb-nas-hdd-seagate-hard-disk-drive-with-3-years-data-recovery-service-i337332088-s27851490300.html?"
+        },
+        {
+          "id": "lzvhmo",
+          "label": "PCWORX",
+          "url": "https://www.lazada.com.ph/products/seagate-ironwolf-35-256mb-nas-hard-disk-drive-capacity-2tb-4tb-6tb-8tb-10tb-12tb-nas-hdd-seagate-hard-disk-drive-with-3-years-data-recovery-service-i15459613678-s133038524576.html?"
+        },
+        {
+          "id": "lhgcrr",
+          "label": "ITECH",
+          "url": "https://www.lazada.com.ph/products/pdp-i15550155490.html?spm=a2o4l.searchlist.list.12.2f59314149oKnW"
+        }
+      ]
     },
     {
       "id": "google-tv-streamer-ev76",
