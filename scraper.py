@@ -1,11 +1,13 @@
-"""Daily Lazada price logger. Reads products.json, writes data/prices.json,
-sends a Telegram message on price drops / target reached / scrape failures.
+"""Daily Lazada price logger.
+
+Reads products.json (each product can have several listings of the same item),
+writes data/prices.json, and sends Telegram messages on price drops, when a
+target is first reached, and when prices can't be read.
 
 Two ways to run it:
   * GitHub Actions (default): reads/writes the files in the checked-out repo.
   * Remote mode (e.g. from a NAS): set GH_REPO="owner/repo" and GH_TOKEN, and it
-    reads products.json and saves data/prices.json straight through GitHub's API,
-    so nothing needs to be cloned."""
+    reads products.json and saves data/prices.json through GitHub's API."""
 import base64, json, os, random, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -17,8 +19,14 @@ TODAY = datetime.now(TZ).strftime("%Y-%m-%d")
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
 SELECTORS = [  # fallbacks if structured data is missing; Lazada may change these
-    ".pdp-price_type_normal", "[class*='pdp-price_color']", "[class*='pdp-price']",
+    "#module_product_price_1", ".pdp-price_type_normal", "[class*='pdp-price_color']", "[class*='pdp-price']",
 ]
+HTML_PATTERNS = [  # price data Lazada embeds in the page source
+    r'"pdt_price"\s*:\s*"([^"]+)"',
+    r'"salePrice"\s*:\s*\{[^{}]*?"value"\s*:\s*"?([\d.]+)',
+    r'"price"\s*:\s*\{[^{}]*?"value"\s*:\s*"?([\d.]+)',
+]
+CUR_RE = r"(?:₱|PHP|RM|S\$|฿|₫|Rp)\s?[\d,.]+"
 
 
 def parse_price(text):
@@ -76,7 +84,27 @@ def extract_price(page):
             r = parse_price(el.first.inner_text())
             if r:
                 return r
+    html = page.content()
+    for pat in HTML_PATTERNS:
+        m = re.search(pat, html)
+        if m and parse_price(m.group(1)):
+            return parse_price(m.group(1))
     return None
+
+
+def diagnose(page, n):
+    """Print what the page actually contains when no price was found."""
+    try:
+        html = page.content()
+        body = page.inner_text("body")
+        samples = [s.strip() for s in re.findall(r".{0,30}" + CUR_RE, body)[:4]]
+        blocks = page.locator("script[type='application/ld+json']").count()
+        print(f"  attempt {n}: no price found. title: {page.title()[:70]!r}")
+        print(f"    ld+json blocks: {blocks} | pdt_price in page: {'pdt_price' in html}"
+              f" | salePrice in page: {'salePrice' in html}")
+        print(f"    price-like text: {samples}")
+    except Exception as e:
+        print(f"  attempt {n}: no price found (diagnostics failed: {e})")
 
 
 def fetch_price(browser, url, tries=3):
@@ -85,15 +113,17 @@ def fetch_price(browser, url, tries=3):
         page = ctx.new_page()
         try:
             page.goto(url, wait_until="domcontentloaded", timeout=45000)
-            page.wait_for_timeout(5000)
+            page.wait_for_timeout(3000)
+            try:
+                page.wait_for_selector(", ".join(SELECTORS), timeout=8000)
+            except Exception:
+                pass
+            page.mouse.wheel(0, 500)  # nudge lazy-loaded parts of the page
+            page.wait_for_timeout(1500)
             price = extract_price(page)
             if price:
                 return price
-            try:
-                body = page.inner_text("body")[:160].replace("\n", " ")
-            except Exception:
-                body = ""
-            print(f"  attempt {n}: no price found. page title: {page.title()!r} | text: {body!r}")
+            diagnose(page, n)
         except Exception as e:
             print(f"  attempt {n} failed: {e}")
         finally:
@@ -154,6 +184,90 @@ def write_remote(path, obj, sha):
             raise
 
 
+def money(cur, v):
+    return f"{cur}{v:,.2f}"
+
+
+def listings_of(p):
+    """A product has a list of listings; older single-link products become one listing."""
+    if p.get("listings"):
+        return p["listings"]
+    return [{"id": "main", "url": p["url"], "label": ""}]
+
+
+def prev_before_today(hist):
+    for e in reversed(hist):
+        if e["date"] != TODAY:
+            return e["price"]
+    return None
+
+
+def check_product(browser, p, rec, cur, state):
+    """Fetch every listing of one product, update its history, send alerts."""
+    ls = listings_of(p)
+    tg = p.get("target")
+    lrecs = rec.setdefault("listings", {})
+    for k in [k for k in lrecs if k not in {l["id"] for l in ls}]:
+        del lrecs[k]
+    events, before, after, changed = [], [], [], False
+
+    for j, l in enumerate(ls):
+        if state["first"]:
+            state["first"] = False
+        else:
+            time.sleep(random.uniform(6, 12))  # be polite, avoid hammering Lazada
+        label = l.get("label", "")
+        who = label or (f"Listing {j + 1}" if len(ls) > 1 else "")
+        disp = p["name"] + (f" – {who}" if who else "")
+        lr = lrecs.setdefault(l["id"], {"history": []})
+        lr.update(url=l["url"], label=label)
+        hist = lr.setdefault("history", [])
+        print("Checking", disp)
+        state["total"] += 1
+        price = fetch_price(browser, l["url"])
+        prev = prev_before_today(hist)
+        if prev is not None:
+            before.append(prev)
+        if price is None:
+            state["failures"] += 1
+            state["failed"].append(disp)
+            if hist:
+                after.append((hist[-1]["price"], who, l["url"]))
+            continue
+        existing = hist[-1] if hist and hist[-1]["date"] == TODAY else None
+        unchanged = existing is not None and existing["price"] == price
+        if existing:
+            existing["price"] = price
+        else:
+            hist.append({"date": TODAY, "price": price})
+        after.append((price, who, l["url"]))
+        print(f"  {price} (previous {prev})")
+        if not unchanged:
+            changed = True
+            if prev is not None and price < prev:
+                drop = prev - price
+                head = f"• {who}: " if who else "• "
+                events.append(f"{head}{money(cur, price)} (was {money(cur, prev)}, "
+                              f"-{money(cur, drop)} / -{drop / prev * 100:.1f}%)")
+
+    best = min(after) if after else None  # (price, label, url)
+    before_best = min(before) if before else None
+    reached = (tg is not None and best is not None and best[0] <= tg and changed
+               and (before_best is None or before_best > tg))
+    if events or reached:
+        title = "📉 Price drop!" if events else "🎯 Target reached!"
+        name = p["name"] + (f" ({p['variant']})" if p.get("variant") else "")
+        lines = [title, name] + events
+        if len(ls) > 1 and best:
+            lines.append(f"Cheapest now: {money(cur, best[0])}" + (f" ({best[1]})" if best[1] else ""))
+        if reached and events:
+            lines.append(f"🎯 Target reached ({money(cur, tg)})")
+        elif reached:
+            lines.append(f"{money(cur, best[0])} (target {money(cur, tg)})")
+        lines.append(best[2] if best else ls[0]["url"])
+        telegram("\n".join(lines))
+
+
 def main():
     sha = None
     if REMOTE:
@@ -170,52 +284,28 @@ def main():
             db = {"products": {}}
     db["currency"] = cfg.get("currency", "")
     cur = db["currency"]
-    failures = 0
-    failed_names = []
+    state = {"first": True, "total": 0, "failures": 0, "failed": []}
 
-    # low-memory flags help on small devices like a 1 GB NAS
+    # low-memory flags help on small devices
     launch = {"headless": True, "args": ["--disable-dev-shm-usage", "--disable-gpu"]}
     if os.getenv("PROXY_URL"):
         launch["proxy"] = {"server": os.environ["PROXY_URL"]}
 
     with sync_playwright() as pw:
         browser = pw.chromium.launch(**launch)
-        for n, p in enumerate(cfg["products"]):
-            if n:
-                time.sleep(random.uniform(6, 12))  # be polite, avoid hammering Lazada
-            rec = db["products"].setdefault(p["id"], {"history": []})
-            rec.update(name=p["name"], url=p["url"], target=p.get("target"), variant=p.get("variant"))
-            print("Checking", p["name"])
-            price = fetch_price(browser, p["url"])
-            if price is None:
-                failures += 1
-                failed_names.append(p["name"])
-                continue
-            hist = rec["history"]
-            prev = hist[-1]["price"] if hist else None
-            unchanged_today = bool(hist) and hist[-1]["date"] == TODAY and hist[-1]["price"] == price
-            if hist and hist[-1]["date"] == TODAY:
-                prev = hist[-2]["price"] if len(hist) > 1 else None
-                hist[-1]["price"] = price
-            else:
-                hist.append({"date": TODAY, "price": price})
-            print(f"  {price} (previous {prev})")
-
-            tg = p.get("target")
-            label = p["name"] + (f" ({p['variant']})" if p.get("variant") else "")
-            line = f"{label}\n{cur}{price:,.2f}"
-            if unchanged_today:
-                pass  # already alerted on this price today
-            elif prev is not None and price < prev:
-                drop = prev - price
-                telegram(f"📉 Price drop! -{cur}{drop:,.2f} (-{drop / prev * 100:.1f}%)\n{line} (was {cur}{prev:,.2f})\n{p['url']}")
-            elif tg is not None and price <= tg and (prev is None or prev > tg):
-                telegram(f"🎯 Target reached!\n{line} (target {cur}{tg:,.2f})\n{p['url']}")
+        for p in cfg["products"]:
+            rec = db["products"].setdefault(p["id"], {})
+            if "history" in rec and "listings" not in rec:  # older single-link format
+                rec["listings"] = {"main": {"history": rec["history"]}}
+            rec.pop("history", None)
+            rec.pop("url", None)
+            rec.update(name=p["name"], variant=p.get("variant"), target=p.get("target"))
+            check_product(browser, p, rec, cur, state)
         browser.close()
 
-    if failed_names:
-        telegram("⚠️ Couldn't read the price for " + str(len(failed_names)) + " product(s):\n- "
-                 + "\n- ".join(failed_names)
+    if state["failed"]:
+        telegram("⚠️ Couldn't read the price for " + str(len(state["failed"])) + " listing(s):\n- "
+                 + "\n- ".join(state["failed"])
                  + "\nLazada may have changed its page or blocked the bot.")
 
     # drop products removed from products.json
@@ -227,7 +317,7 @@ def main():
     else:
         os.makedirs("data", exist_ok=True)
         json.dump(db, open("data/prices.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-    sys.exit(1 if failures == len(cfg["products"]) and failures else 0)
+    sys.exit(1 if state["total"] and state["failures"] == state["total"] else 0)
 
 
 if __name__ == "__main__":

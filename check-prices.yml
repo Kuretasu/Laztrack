@@ -11,6 +11,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 45     # stops a stuck run instead of letting it hang
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

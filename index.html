@@ -22,13 +22,23 @@ main{max-width:600px;margin:0 auto;padding:12px}h1{font-size:18px;margin:0}
 .stats div{padding:7px 2px;text-align:center;border-right:1px solid var(--bd)}.stats div:last-child{border:0}
 .stats small{display:block;font-size:9px;letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
 .stats b{font-size:13px}
+.cmp{padding:4px 12px 6px;border-bottom:1px solid var(--bd)}
+.cr{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px}
+.cr .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.cr .lb{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cr a{color:var(--mut);display:flex}.cr a:hover{color:var(--tx)}.cr a svg{width:15px;height:15px}
+.tag{font-size:10px;background:var(--ok);color:#06210f;border-radius:99px;padding:0 6px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:2px 12px;padding:0 4px 4px;font-size:11px;color:var(--mut)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
 .cap{font-size:11px;letter-spacing:.1em;color:var(--mut);font-weight:700}
 .small{font-size:12px;color:var(--mut)}svg.ch{width:100%;height:auto;display:block}
 .dn{color:var(--ok)}.up{color:var(--bad)}
 input{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--inp);color:var(--tx);font:inherit;margin-top:3px}
 label{font-size:12px;color:var(--mut);display:block;margin-top:8px}
-.ed{padding:2px 12px 12px;border-top:1px solid var(--bd);background:var(--card)}
+.ed{padding:2px 12px 12px;border-top:1px solid var(--bd)}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lrow{display:grid;grid-template-columns:1fr 2fr auto;gap:6px;margin-top:6px;align-items:center}.lrow input{margin:0}
+button.x{background:transparent;border:0;color:var(--mut);cursor:pointer;font-size:16px;padding:4px 8px}button.x:hover{color:var(--bad)}
 button.b{border:0;border-radius:8px;padding:9px 12px;background:var(--line);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 button.b.g{background:transparent;color:var(--mut);border:1px solid var(--bd);font-weight:500}button.b:disabled{opacity:.5}
 .row{display:flex;gap:8px;margin-top:10px}.row>*{flex:1}
@@ -49,14 +59,17 @@ details[open] summary{border-bottom:1px solid var(--bd)}details>div{padding:2px 
 
 <details class="card" id="addbox"><summary>＋ Add product</summary><div>
 <label>Name</label><input id="n" placeholder="e.g. External hard drive">
-<label>Lazada link</label><input id="u" placeholder="https://www.lazada..." inputmode="url">
 <div class="g2"><div><label>Variant (optional)</label><input id="vr" placeholder="e.g. 6TB, Black"></div>
 <div><label>Target price (optional)</label><input id="t" type="number" step="0.01" inputmode="decimal"></div></div>
+<label>Listings: links to the same product (add several to compare sellers)</label>
+<div id="addrows"></div>
+<div class="row"><button class="b g" id="addl">＋ Add another listing</button></div>
 <div class="row"><button class="b" id="add">Add product</button></div>
-<div class="small" style="margin-top:6px">For a specific variant, select it on Lazada first and paste that page’s link.</div></div></details>
+<div class="small" style="margin-top:6px">For a specific variant, select it on Lazada first and paste that page’s link. The label (for example the seller) is optional.</div></div></details>
 <div id="list"></div></main>
 <script>
-var cfg={token:"",owner:"",repo:""},prods=[],db={products:{}},cur="",editing={},charts={};
+var cfg={token:"",owner:"",repo:""},prods=[],db={products:{}},cur="",editing={},charts={},addRows=[{label:"",url:""}];
+var PAL=["#5b7cf0","#2fc9c0","#b07cf5","#e6c84a","#f06fb0","#8fd14f"];
 (function(){var h=location.hostname.split("."),p=location.pathname.split("/").filter(Boolean);
 if(/github\.io$/.test(location.hostname)){cfg.owner=h[0];cfg.repo=p[0]||""}
 try{var s=JSON.parse(localStorage.getItem("lzd-cfg")||"{}");for(var k in s)if(s[k])cfg[k]=s[k]}catch(e){}})();
@@ -68,9 +81,18 @@ function b64e(s){var a=new TextEncoder().encode(s),b="";a.forEach(function(x){b+
 function f(n){return cur+Number(n).toLocaleString(undefined,{maximumFractionDigits:2})}
 function dl(d){return new Date(d+"T00:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"})}
 function newId(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30)+"-"+Math.random().toString(36).slice(2,6)}
-var IC={chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>',pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>',
-trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>',
-ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>'};
+function lid(){return "l"+Math.random().toString(36).slice(2,7)}
+function isUrl(u){return /^https?:\/\//.test(u)}
+function norm(p){return p.listings&&p.listings.length?p.listings:[{id:"main",url:p.url||"",label:""}]}
+function histOf(p,l){var r=db.products[p.id];if(!r)return[];
+  if(r.listings&&r.listings[l.id])return r.listings[l.id].history||[];
+  if(l.id==="main"&&r.history)return r.history;return[]}
+function labelOf(l,j,n){return l.label||(n>1?"Listing "+(j+1):"")}
+var SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
+var IC={chart:SV+'<polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>',
+pen:SV+'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>',
+trash:SV+'<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>',
+ext:SV+'<path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>'};
 async function gh(path,method,body){
   var r=await fetch("https://api.github.com"+path,{method:method||"GET",headers:{Authorization:"Bearer "+cfg.token,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
   if(!r.ok){var t="";try{t=(await r.json()).message}catch(e){}throw new Error(r.status+" "+t)}
@@ -84,49 +106,75 @@ async function mutate(fn,message){
 async function runCheck(){var info=await gh(R());await gh(R()+"/actions/workflows/check-prices.yml/dispatches","POST",{ref:info.default_branch})}
 function need(){if(!cfg.token||!cfg.owner||!cfg.repo){$("setup").open=true;msg("Add your GitHub token in Settings first.");return false}return true}
 
-function chart(p,h,idx){
-  var W=600,H=180,L=66,Rm=14,T=22,B=24,hasT=p.target!=null;
-  var pr=h.map(function(x){return x.price}),vals=hasT?pr.concat([p.target]):pr.slice();
-  var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals);
+function chart(p,series,idx){
+  var W=600,H=180,L=66,Rm=14,T=22,B=24,hasT=p.target!=null,multi=series.length>1,dates=[],all=[];
+  series.forEach(function(se){se.h.forEach(function(x){if(dates.indexOf(x.date)<0)dates.push(x.date);all.push(x.price)})});
+  dates.sort();if(hasT)all.push(p.target);
+  var mn=Math.min.apply(null,all),mx=Math.max.apply(null,all);
   if(mn===mx){mn-=1;mx+=1}var pad=(mx-mn)*.12;mn-=pad;mx+=pad;
-  function X(i){return h.length===1?(L+W-Rm)/2:L+i*(W-L-Rm)/(h.length-1)}
+  function X(d){var i=dates.indexOf(d);return dates.length===1?(L+W-Rm)/2:L+i*(W-L-Rm)/(dates.length-1)}
   function Y(a){return T+(mx-a)*(H-T-B)/(mx-mn)}
   var s='<svg class="ch" viewBox="0 0 '+W+' '+H+'"><defs><linearGradient id="g'+idx+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--line);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--line);stop-opacity:.02"/></linearGradient></defs>';
   for(var g=0;g<4;g++){var a=mn+(mx-mn)*g/3,y=Y(a);
     s+='<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+y+'" y2="'+y+'" stroke="var(--bd)" stroke-dasharray="3 4"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="var(--mut)">'+cur+Math.round(a).toLocaleString()+'</text>'}
-  if(h.length>1){var base=Y(mn);
-    s+='<path d="M'+X(0)+','+base+' '+h.map(function(x,i){return"L"+X(i)+","+Y(x.price)}).join(" ")+' L'+X(h.length-1)+','+base+' Z" fill="url(#g'+idx+')"/>';
-    s+='<polyline fill="none" stroke="var(--line)" stroke-width="2.5" stroke-linejoin="round" points="'+h.map(function(x,i){return X(i)+","+Y(x.price)}).join(" ")+'"/>'}
+  series.forEach(function(se,si){var h=se.h,col=multi?PAL[si%PAL.length]:"var(--line)",pts=h.map(function(x){return X(x.date)+","+Y(x.price)}).join(" ");
+    if(h.length>1){
+      if(!multi){var base=Y(mn);s+='<path d="M'+X(h[0].date)+','+base+' '+h.map(function(x){return"L"+X(x.date)+","+Y(x.price)}).join(" ")+' L'+X(h[h.length-1].date)+','+base+' Z" fill="url(#g'+idx+')"/>'}
+      s+='<polyline fill="none" stroke="'+col+'" stroke-width="2.5" stroke-linejoin="round" points="'+pts+'"/>'}
+    if(multi)h.forEach(function(x){s+='<circle cx="'+X(x.date)+'" cy="'+Y(x.price)+'" r="3.5" fill="'+col+'"><title>'+esc(se.label)+" "+dl(x.date)+': '+f(x.price)+'</title></circle>'})});
   if(hasT){var ty=Y(p.target);s+='<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+ty+'" y2="'+ty+'" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 4"/><text x="'+(W-Rm)+'" y="'+(ty-5)+'" text-anchor="end" font-size="11" font-weight="700" fill="var(--acc)">Target '+f(p.target)+'</text>'}
-  var hi=pr.indexOf(Math.max.apply(null,pr)),lo=pr.indexOf(Math.min.apply(null,pr)),mark=h.length>1&&hi!==lo;
-  h.forEach(function(x,i){if(mark&&(i===hi||i===lo))return;s+='<circle cx="'+X(i)+'" cy="'+Y(x.price)+'" r="3.5" fill="var(--card)" stroke="var(--line)" stroke-width="2"><title>'+dl(x.date)+': '+f(x.price)+'</title></circle>'});
-  function pin(i,col,dy){var x=X(i),y=Y(h[i].price),an=x<L+50?"start":x>W-60?"end":"middle";
-    return '<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+col+'" stroke="var(--card)" stroke-width="2"><title>'+dl(h[i].date)+': '+f(h[i].price)+'</title></circle><text x="'+x+'" y="'+(y+dy)+'" text-anchor="'+an+'" font-size="12" font-weight="700" fill="'+col+'">'+f(h[i].price)+'</text>'}
-  if(mark)s+=pin(hi,"var(--bad)",-10)+pin(lo,"var(--ok)",19);
-  var st=Math.max(1,Math.ceil(h.length/5));
-  h.forEach(function(x,i){if(i%st===0||i===h.length-1)s+='<text x="'+X(i)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="var(--mut)">'+dl(x.date)+'</text>'});
-  return s+'</svg>'}
+  if(!multi){var h=series[0].h,pr=h.map(function(x){return x.price}),hi=pr.indexOf(Math.max.apply(null,pr)),lo=pr.indexOf(Math.min.apply(null,pr)),mark=h.length>1&&hi!==lo;
+    h.forEach(function(x,i){if(mark&&(i===hi||i===lo))return;s+='<circle cx="'+X(x.date)+'" cy="'+Y(x.price)+'" r="3.5" fill="var(--card)" stroke="var(--line)" stroke-width="2"><title>'+dl(x.date)+': '+f(x.price)+'</title></circle>'});
+    var pin=function(i,col,dy){var x=X(h[i].date),y=Y(h[i].price),an=x<L+50?"start":x>W-60?"end":"middle";
+      return '<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+col+'" stroke="var(--card)" stroke-width="2"><title>'+dl(h[i].date)+': '+f(h[i].price)+'</title></circle><text x="'+x+'" y="'+(y+dy)+'" text-anchor="'+an+'" font-size="12" font-weight="700" fill="'+col+'">'+f(h[i].price)+'</text>'};
+    if(mark)s+=pin(hi,"var(--bad)",-10)+pin(lo,"var(--ok)",19)}
+  var st=Math.max(1,Math.ceil(dates.length/5));
+  dates.forEach(function(d,i){if(i%st===0||i===dates.length-1)s+='<text x="'+X(d)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="var(--mut)">'+dl(d)+'</text>'});
+  s+='</svg>';
+  if(multi)s+='<div class="legend">'+series.map(function(se,si){return '<span><i style="background:'+PAL[si%PAL.length]+'"></i>'+esc(se.label)+'</span>'}).join("")+'</div>';
+  return s}
 
-function editor(p,idx){
-  return '<div class="ed"><label>Name</label><input id="en'+idx+'" value="'+esc(p.name)+'">'
-  +'<label>Lazada link</label><input id="eu'+idx+'" value="'+esc(p.url)+'" inputmode="url">'
-  +'<div class="g2"><div><label>Variant (optional)</label><input id="ev'+idx+'" value="'+esc(p.variant||"")+'" placeholder="e.g. 6TB, Black"></div>'
-  +'<div><label>Target '+esc(cur)+' (optional)</label><input id="et'+idx+'" type="number" step="0.01" inputmode="decimal" value="'+(p.target==null?"":p.target)+'"></div></div>'
+function listingRows(pre,rows){return rows.map(function(r,j){
+  return '<div class="lrow"><input id="'+pre+j+'l" value="'+esc(r.label)+'" placeholder="Label (optional)"><input id="'+pre+j+'u" value="'+esc(r.url)+'" placeholder="https://www.lazada..." inputmode="url"><button class="x" data-rm="'+j+'" title="Remove listing" aria-label="Remove listing">✕</button></div>'}).join("")}
+function editor(p,idx){var d=editing[p.id];
+  return '<div class="ed"><label>Name</label><input id="en'+idx+'" value="'+esc(d.name)+'">'
+  +'<div class="g2"><div><label>Variant (optional)</label><input id="ev'+idx+'" value="'+esc(d.variant)+'" placeholder="e.g. 6TB, Black"></div>'
+  +'<div><label>Target '+esc(cur)+' (optional)</label><input id="et'+idx+'" type="number" step="0.01" inputmode="decimal" value="'+esc(d.target)+'"></div></div>'
+  +'<label>Listings (links to the same product)</label><div class="rows" data-i="'+idx+'">'+listingRows("el"+idx+"_",d.listings)+'</div>'
+  +'<div class="row"><button class="b g" data-a="addl" data-i="'+idx+'">＋ Add listing</button></div>'
   +'<div class="row"><button class="b" data-a="save" data-i="'+idx+'">Save</button><button class="b g" data-a="cancel" data-i="'+idx+'">Cancel</button></div></div>'}
+function syncDraft(i){var p=prods[i],d=editing[p.id];if(!d)return;
+  var v=function(id,old){var e=$(id);return e&&e.value!==undefined?e.value:old};
+  d.name=v("en"+i,d.name);d.variant=v("ev"+i,d.variant);d.target=v("et"+i,d.target);
+  d.listings.forEach(function(l,j){l.label=v("el"+i+"_"+j+"l",l.label);l.url=v("el"+i+"_"+j+"u",l.url)})}
+function renderAdd(){$("addrows").innerHTML=listingRows("al",addRows)}
+function syncAdd(){addRows.forEach(function(r,j){var a=$("al"+j+"l"),b=$("al"+j+"u");if(a)r.label=a.value;if(b)r.url=b.value})}
 
 function render(){
   var out="";
   prods.forEach(function(p,idx){
-    var rec=db.products[p.id],h=rec&&rec.history||[],l=h[h.length-1],prev=h[h.length-2],d=prev?l.price-prev.price:0,hit=h.length&&p.target!=null&&l.price<=p.target;
-    var head='<div class="hd"><div class="nm"><b>'+esc(p.name)+'</b>'+(p.variant?'<span class="chip">'+esc(p.variant)+'</span>':'')+(d<0?'<span class="drop" title="Lower than the previous check">▼ '+f(-d)+'</span>':'')+(hit?'<span class="badge">Target reached</span>':'')+'</div>'
-      +'<div class="ic">'+(h.length?'<button data-a="chart" data-i="'+idx+'" title="Graph" aria-label="Toggle graph"'+(charts[p.id]?' style="color:var(--line)"':'')+'>'+IC.chart+'</button>':'')+(/^https?:\/\//.test(p.url)?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener" title="Open on Lazada" aria-label="Open on Lazada">'+IC.ext+'</a>':'')
+    var ls=norm(p),n=ls.length,multi=n>1,
+    rows=ls.map(function(l,j){var h=histOf(p,l),k=h.length;return{l:l,j:j,h:h,last:k?h[k-1].price:null,prev:k>1?h[k-2].price:null,col:PAL[j%PAL.length]}}),
+    has=rows.filter(function(r){return r.h.length}),best=null;
+    has.forEach(function(r){if(best===null||r.last<best.last)best=r});
+    var d=best&&best.prev!=null?best.last-best.prev:0,hit=best&&p.target!=null&&best.last<=p.target;
+    var head='<div class="hd"><div class="nm"><b>'+esc(p.name)+'</b>'+(p.variant?'<span class="chip">'+esc(p.variant)+'</span>':'')
+      +(multi?'<span class="chip">'+n+' listings</span>':'')+(d<0?'<span class="drop" title="Lower than the previous check">▼ '+f(-d)+'</span>':'')+(hit?'<span class="badge">Target reached</span>':'')+'</div>'
+      +'<div class="ic">'+(has.length?'<button data-a="chart" data-i="'+idx+'" title="Graph" aria-label="Toggle graph"'+(charts[p.id]?' style="color:var(--line)"':'')+'>'+IC.chart+'</button>':'')
+      +(!multi&&isUrl(ls[0].url)?'<a href="'+esc(ls[0].url)+'" target="_blank" rel="noopener" title="Open on Lazada" aria-label="Open on Lazada">'+IC.ext+'</a>':'')
       +'<button data-a="edit" data-i="'+idx+'" title="Edit" aria-label="Edit">'+IC.pen+'</button>'
       +'<button class="del" data-a="del" data-i="'+idx+'" title="Remove" aria-label="Remove">'+IC.trash+'</button></div></div>';
     var body="";
-    if(!h.length)body='<div class="pad small" style="padding-top:0">No price yet. Tap “Check now” or wait for the daily check.'+(p.target!=null?' Target '+f(p.target)+'.':'')+'</div>';
-    else{var pr=h.map(function(x){return x.price});
-      body='<div class="stats"><div><small>Current</small><b>'+f(l.price)+'</b></div><div><small>Target</small><b style="color:var(--line)">'+(p.target==null?'—':f(p.target))+'</b></div><div><small>Lowest</small><b style="color:var(--ok)">'+f(Math.min.apply(null,pr))+'</b></div><div><small>Highest</small><b style="color:var(--bad)">'+f(Math.max.apply(null,pr))+'</b></div></div>'
-      +(charts[p.id]?'<div style="padding:6px 8px 4px">'+chart(p,h,idx)+(prev?'<div class="small '+(d<0?'dn':d>0?'up':'')+'" style="padding:0 4px 4px">'+(d<0?'▼ ':d>0?'▲ ':'– ')+f(Math.abs(d))+' vs previous check</div>':'')+'</div>':'')}
+    if(!has.length)body='<div class="pad small" style="padding-top:0">No price yet. Tap “Check now” or wait for the daily check.'+(p.target!=null?' Target '+f(p.target)+'.':'')+'</div>';
+    else{var all=[];has.forEach(function(r){r.h.forEach(function(x){all.push(x.price)})});
+      body='<div class="stats"><div><small>'+(multi?'Cheapest':'Current')+'</small><b>'+f(best.last)+'</b></div><div><small>Target</small><b style="color:var(--line)">'+(p.target==null?'—':f(p.target))+'</b></div><div><small>Lowest</small><b style="color:var(--ok)">'+f(Math.min.apply(null,all))+'</b></div><div><small>Highest</small><b style="color:var(--bad)">'+f(Math.max.apply(null,all))+'</b></div></div>';
+      if(multi){var sorted=rows.slice().sort(function(a,b){return (a.last==null)-(b.last==null)||a.last-b.last});
+        body+='<div class="cmp">'+sorted.map(function(r){var dd=r.prev!=null&&r.last!=null?r.last-r.prev:0;
+          return '<div class="cr"><span class="dot" style="background:'+r.col+'"></span><span class="lb">'+esc(labelOf(r.l,r.j,n))+'</span>'+(r===best?'<span class="tag">Cheapest</span>':'')
+          +(dd<0?'<span class="dn small">▼ '+f(-dd)+'</span>':dd>0?'<span class="up small">▲ '+f(dd)+'</span>':'')
+          +'<b>'+(r.last==null?'—':f(r.last))+'</b>'+(isUrl(r.l.url)?'<a href="'+esc(r.l.url)+'" target="_blank" rel="noopener" title="Open this listing" aria-label="Open this listing">'+IC.ext+'</a>':'')+'</div>'}).join("")+'</div>'}
+      if(charts[p.id]){var series=has.map(function(r){return{label:labelOf(r.l,r.j,n)||p.name,h:r.h}});
+        body+='<div style="padding:6px 8px 4px">'+chart(p,series,idx)+(!multi&&best.prev!=null?'<div class="small '+(d<0?'dn':d>0?'up':'')+'" style="padding:0 4px 4px">'+(d<0?'▼ ':d>0?'▲ ':'– ')+f(Math.abs(d))+' vs previous check</div>':'')+'</div>'}}
     out+='<div class="card">'+head+(editing[p.id]?editor(p,idx):"")+body+'</div>'});
   $("list").innerHTML=out||'<div class="card pad small">No products yet. Open “Add product” above.</div>';
   $("upd").textContent=db.updated?"Last checked "+db.updated.replace("T"," "):"Not checked yet"}
@@ -141,38 +189,52 @@ async function load(){
 
 $("tok").value=cfg.token;$("own").value=cfg.owner;$("rep").value=cfg.repo;
 if(!cfg.token)$("setup").open=true;
+renderAdd();
 $("sv").onclick=function(){cfg.token=$("tok").value.trim();cfg.owner=$("own").value.trim();cfg.repo=$("rep").value.trim();
   try{localStorage.setItem("lzd-cfg",JSON.stringify(cfg))}catch(e){}msg("Settings saved.",true);$("setup").open=false;load()};
+$("addl").onclick=function(){syncAdd();addRows.push({label:"",url:""});renderAdd()};
+$("addrows").onclick=function(e){var b=e.target.closest("button");if(!b||b.dataset.rm===undefined)return;
+  syncAdd();if(addRows.length>1)addRows.splice(+b.dataset.rm,1);else addRows=[{label:"",url:""}];renderAdd()};
 $("add").onclick=async function(){
-  if(!need())return;
-  var n=$("n").value.trim(),u=$("u").value.trim(),vr=$("vr").value.trim(),t=parseFloat($("t").value),tOk=$("t").value.trim()===""||t>0;
-  if(!n||!/^https?:\/\//.test(u)||!tOk){msg("Enter a name and a full Lazada link (starting with https://). A target price, if set, must be above 0.");return}
+  if(!need())return;syncAdd();
+  var n=$("n").value.trim(),vr=$("vr").value.trim(),t=parseFloat($("t").value),tOk=$("t").value.trim()===""||t>0;
+  var ls=addRows.filter(function(r){return r.url.trim()||r.label.trim()}).map(function(r){return{id:lid(),label:r.label.trim(),url:r.url.trim()}});
+  if(!n||!ls.length||ls.some(function(l){return !isUrl(l.url)})||!tOk){msg("Enter a name and at least one full Lazada link (starting with https://). A target price, if set, must be above 0.");return}
   this.disabled=true;
-  try{await mutate(function(d){var o={id:newId(n),name:n,url:u,target:t>0?t:null};if(vr)o.variant=vr;d.products.push(o)},"Add "+n);
-    ["n","u","vr","t"].forEach(function(i){$(i).value=""});$("addbox").open=false;render();
+  try{await mutate(function(d){var o={id:newId(n),name:n,target:t>0?t:null,listings:ls};if(vr)o.variant=vr;d.products.push(o)},"Add "+n);
+    ["n","vr","t"].forEach(function(i){$(i).value=""});addRows=[{label:"",url:""}];renderAdd();$("addbox").open=false;render();
     try{await runCheck();msg("Added. Checking the price now; refresh in about 3 minutes.",true)}
     catch(e){msg("Added, but couldn’t start a check ("+e.message+"). It will run at the next daily check.",true)}
   }catch(e){msg("Couldn’t add: "+e.message)}
   this.disabled=false};
 $("chk").onclick=async function(){if(!need())return;this.disabled=true;
   try{await runCheck();msg("Check started. Refresh in about 3 minutes.",true)}catch(e){msg("Couldn’t start check: "+e.message)}this.disabled=false};
-$("list").onclick=async function(e){var b=e.target.closest("button");if(!b||!b.dataset.a)return;
-  var i=+b.dataset.i,p=prods[i],a=b.dataset.a;
+$("list").onclick=async function(e){var b=e.target.closest("button");if(!b)return;
+  var i,p,a;
+  if(b.dataset.rm!==undefined){var rows=b.closest(".rows");i=+rows.dataset.i;p=prods[i];syncDraft(i);var d=editing[p.id];
+    if(d.listings.length>1)d.listings.splice(+b.dataset.rm,1);else msg("A product needs at least one listing.");render();return}
+  if(!b.dataset.a)return;
+  i=+b.dataset.i;p=prods[i];a=b.dataset.a;
+  if(a==="edit"){if(editing[p.id])delete editing[p.id];else editing[p.id]={name:p.name,variant:p.variant||"",target:p.target==null?"":p.target,listings:norm(p).map(function(l){return{id:l.id,label:l.label||"",url:l.url}})};render();return}
   if(a==="chart"){charts[p.id]=!charts[p.id];render();return}
-  if(a==="edit"){editing[p.id]=!editing[p.id];render();return}
   if(a==="cancel"){delete editing[p.id];render();return}
+  if(a==="addl"){syncDraft(i);editing[p.id].listings.push({id:lid(),label:"",url:""});render();return}
   if(!need())return;
   if(a==="del"){if(!confirm("Remove "+p.name+"?"))return;
     try{await mutate(function(d){d.products=d.products.filter(function(x){return x.id!==p.id})},"Remove "+p.name);render();msg("Removed.",true)}catch(x){msg("Couldn’t remove: "+x.message)}}
   else if(a==="save"){
-    var n=$("en"+i).value.trim(),u=$("eu"+i).value.trim(),vl=$("ev"+i).value.trim(),raw=$("et"+i).value.trim(),v=raw===""?null:parseFloat(raw);
-    if(!n||!/^https?:\/\//.test(u)){msg("Enter a name and a full Lazada link (starting with https://).");return}
+    syncDraft(i);var d=editing[p.id],n=d.name.trim(),vl=d.variant.trim(),raw=String(d.target).trim(),v=raw===""?null:parseFloat(raw);
+    var ls=d.listings.map(function(l){return{id:l.id,label:l.label.trim(),url:l.url.trim()}});
+    if(!n){msg("Enter a name.");return}
+    if(!ls.length||ls.some(function(l){return !isUrl(l.url)})){msg("Every listing needs a full Lazada link (starting with https://).");return}
     if(v!==null&&!(v>0)){msg("Target price must be above 0, or leave it blank for none.");return}
-    var fresh=u!==p.url&&confirm("You changed the link. Start a fresh price history for it?\n\nOK = fresh graph, Cancel = keep the old graph.");
-    var oldId=p.id,nid=fresh?newId(n):oldId;
-    try{await mutate(function(d){d.products.forEach(function(x){if(x.id===oldId){x.id=nid;x.name=n;x.url=u;x.target=v;if(vl)x.variant=vl;else delete x.variant}})},"Update "+n);
-      delete editing[oldId];render();
-      if(fresh){try{await runCheck();msg("Saved. Checking the new link now; refresh in about 3 minutes.",true)}catch(x){msg("Saved. The new link will be checked at the next daily check.",true)}}
+    var orig=norm(p),changed=ls.filter(function(l){var o=orig.filter(function(x){return x.id===l.id})[0];return o&&o.url!==l.url});
+    var fresh=changed.length>0&&confirm("A link changed. Start a fresh price history for the changed listing(s)?\n\nOK = fresh graph, Cancel = keep the old graph.");
+    if(fresh)changed.forEach(function(l){l.id=lid()});
+    var added=ls.some(function(l){return !orig.filter(function(x){return x.id===l.id}).length});
+    try{await mutate(function(dd){dd.products.forEach(function(x){if(x.id===p.id){x.name=n;x.target=v;if(vl)x.variant=vl;else delete x.variant;x.listings=ls;delete x.url}})},"Update "+n);
+      delete editing[p.id];render();
+      if(fresh||added){try{await runCheck();msg("Saved. Checking the new listing(s) now; refresh in about 3 minutes.",true)}catch(x){msg("Saved. New listings will be checked at the next daily check.",true)}}
       else msg("Saved.",true)
     }catch(x){msg("Couldn’t save: "+x.message)}}};
 load();

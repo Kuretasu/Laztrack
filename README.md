@@ -8,8 +8,9 @@ dashboard, and messages you on Telegram when a price drops or hits your target.
   exit node), because Lazada blocks GitHub's own servers.
 - **Dashboard:** `index.html`, hosted with GitHub Pages. Add, edit and remove
   products, see prices, and open a graph per product.
-- **Alerts:** Telegram message on any price drop (with the amount and percentage)
-  and when a price first reaches your target.
+- **Alerts:** one Telegram message per product on any price drop (with the amount and
+  percentage, per listing), plus the cheapest price now, and when the cheapest price
+  first reaches your target.
 
 ## What's in this repo
 
@@ -26,11 +27,17 @@ dashboard, and messages you on Telegram when a price drops or hits your target.
 
 Open your GitHub Pages link (`https://<your-username>.github.io/<repo-name>/`).
 
-- **Add product:** name, Lazada link, optional variant label, optional target price.
+- **Add product:** name, optional variant label, optional target price, and one or
+  more **listings** (Lazada links to the same product, for example from different
+  sellers). Give each listing an optional label such as the seller's name.
   For a specific colour or size, select it on Lazada first and paste that page's link.
+- **Comparing listings:** a product with several listings shows its cheapest price,
+  a list of every listing's price with a **Cheapest** tag, and one line per listing
+  on the graph. Your target price applies to the cheapest listing.
 - **Graph icon:** shows or hides the price graph for that product.
-- **Pen icon:** edit the name, link, variant label or target price. If you change
-  the link, you can choose to start a fresh price history.
+- **Pen icon:** edit the name, variant label, target price and listings. Add or remove
+  listings with **＋ Add listing** and ✕. If you change a listing's link, you can
+  choose to start a fresh price history for it.
 - **Trash icon:** remove the product.
 - **▼ tag:** the price is lower than the previous check.
 - **Check now:** starts a price check right away.
@@ -99,7 +106,7 @@ check means it worked, and prices appear on the dashboard after a refresh.
 - **After a NAS reboot**, if a run fails at "Route traffic through the NAS", run
   `sudo sysctl -p` on the NAS again.
 - **Don't run it over and over.** One check a day is enough; many runs in a row may
-  get blocked.
+  get blocked. Each listing is one more page load, so keep it to a few per product.
 - **Time zone / run time:** change `cron` and `TZ_NAME` in the workflow file.
   The cron time is in UTC.
 
@@ -108,7 +115,7 @@ check means it worked, and prices appear on the dashboard after a refresh.
 | Problem | What to check |
 |---|---|
 | Red X at "Route traffic through the NAS" | NAS is off, exit node isn't approved, or the auth key expired |
-| "no price found" in the scraper log | Lazada showed a block page; the log prints the page title |
+| "no price found" in the scraper log | The log prints the page title and any price-like text it found; send those lines for help |
 | Dashboard says "Not checked yet" | No run has finished yet; hard refresh with Ctrl+F5 |
 | Can't add products from the dashboard | Token missing or wrong permissions (Contents and Actions) |
 | No Telegram messages | Check the two Telegram secrets; message your bot once first |
