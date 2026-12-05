@@ -18,9 +18,14 @@ TZ = ZoneInfo(os.getenv("TZ_NAME", "Asia/Manila"))  # change to match your count
 TODAY = datetime.now(TZ).strftime("%Y-%m-%d")
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
-SELECTORS = [  # fallbacks if structured data is missing; Lazada may change these
-    "#module_product_price_1", ".pdp-price_type_normal", "[class*='pdp-price_color']", "[class*='pdp-price']",
+SELECTORS = [  # the price Lazada shows in big type; crossed-out list prices are skipped
+    ".pdp-price_type_normal",
+    "#module_product_price_1 [class*='pdp-price_color']:not([class*='deleted'])",
+    "[class*='pdp-price_type_normal']",
+    "#module_product_price_1",
+    "[class*='pdp-price']:not([class*='deleted'])",
 ]
+LIST_PRICE_SEL = "[class*='pdp-price_type_deleted']"  # the crossed-out original price
 HTML_PATTERNS = [  # price data Lazada embeds in the page source
     r'"pdt_price"\s*:\s*"([^"]+)"',
     r'"salePrice"\s*:\s*\{[^{}]*?"value"\s*:\s*"?([\d.]+)',
@@ -65,11 +70,25 @@ def find_in_json(node):
 
 
 def extract_price(page):
+    """Return (price, where it came from). The visible sale price is preferred, because
+    structured data on the page can hold the crossed-out list price instead."""
+    for sel in SELECTORS:
+        el = page.locator(sel)
+        if el.count():
+            r = parse_price(el.first.inner_text())
+            if r:
+                return r, "page: " + sel
+    list_price = None
+    old = page.locator(LIST_PRICE_SEL)
+    if old.count():
+        list_price = parse_price(old.first.inner_text())
+
+    candidates = []
     for raw in page.locator("script[type='application/ld+json']").all_text_contents():
         try:
             r = find_in_json(json.loads(raw))
             if r:
-                return r
+                candidates.append((r, "ld+json"))
         except Exception:
             pass
     for sel in ("meta[property='product:price:amount']", "meta[property='og:price:amount']"):
@@ -77,19 +96,17 @@ def extract_price(page):
         if el.count():
             r = parse_price(el.first.get_attribute("content"))
             if r:
-                return r
-    for sel in SELECTORS:
-        el = page.locator(sel)
-        if el.count():
-            r = parse_price(el.first.inner_text())
-            if r:
-                return r
+                candidates.append((r, "meta tag"))
     html = page.content()
     for pat in HTML_PATTERNS:
         m = re.search(pat, html)
         if m and parse_price(m.group(1)):
-            return parse_price(m.group(1))
-    return None
+            candidates.append((parse_price(m.group(1)), "page source"))
+    for r, src in candidates:
+        if list_price and r == list_price:
+            continue  # that's the crossed-out price, not what you'd pay
+        return r, src
+    return None, None
 
 
 def diagnose(page, n):
@@ -120,8 +137,11 @@ def fetch_price(browser, url, tries=3):
                 pass
             page.mouse.wheel(0, 500)  # nudge lazy-loaded parts of the page
             page.wait_for_timeout(1500)
-            price = extract_price(page)
+            price, src = extract_price(page)
             if price:
+                old = page.locator(LIST_PRICE_SEL)
+                listed = parse_price(old.first.inner_text()) if old.count() else None
+                print(f"  price source: {src}" + (f" | crossed-out list price on page: {listed}" if listed else ""))
                 return price
             diagnose(page, n)
         except Exception as e:
