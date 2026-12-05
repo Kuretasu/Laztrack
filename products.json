@@ -26,8 +26,29 @@
     {
       "id": "google-tv-streamer-ev76",
       "name": "Google TV Streamer",
-      "url": "https://www.lazada.com.ph//products/i5005481651-s29270255747.html?spm=a2o42.cart.0.0.7b423e17jWdVtr&urlFlag=true&tradePath=%2CcartPriceDrop%2Ccart",
-      "target": 6000
+      "target": 6000,
+      "listings": [
+        {
+          "id": "main",
+          "label": "GAMEXTREME",
+          "url": "https://www.lazada.com.ph//products/i5005481651-s29270255747.html?spm=a2o42.cart.0.0.7b423e17jWdVtr&urlFlag=true&tradePath=%2CcartPriceDrop%2Ccart"
+        },
+        {
+          "id": "l1nz0p",
+          "label": "WHITEHAUS",
+          "url": "https://www.lazada.com.ph/products/pdp-i5178921958.html?spm=a2o4l.searchlist.list.6.12d8526dMbe7lY"
+        },
+        {
+          "id": "l029u6",
+          "label": "AMAZONNGOOGLE",
+          "url": "https://www.lazada.com.ph/products/pdp-i5005653390.html?spm=a2o4l.searchlist.list.8.12d8526dMbe7lY"
+        },
+        {
+          "id": "lpg2e2",
+          "label": "PIXELPLAY",
+          "url": "https://www.lazada.com.ph/products/pdp-i5089664175.html?spm=a2o4l.searchlist.list.155.12d8526dMbe7lY"
+        }
+      ]
     },
     {
       "id": "anker-solix-c1000-hawc",
