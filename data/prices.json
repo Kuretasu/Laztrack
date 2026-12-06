@@ -517,8 +517,69 @@
      "label": ""
     }
    }
+  },
+  "anker-charging-base-5idj": {
+   "name": "Anker Charging Base",
+   "variant": null,
+   "target": null,
+   "listings": {
+    "l4irl0": {
+     "history": [
+      {
+       "date": "2026-12-07",
+       "price": 4045.0
+      }
+     ],
+     "url": "https://www.lazada.com.ph//products/i15482837606-s133110759589.html?spm=a2o42.cart.0.0.7b423e17jWdVtr&urlFlag=true&tradePath=%2CcartPriceDrop%2Ccart",
+     "label": "LWH"
+    },
+    "lsrszg": {
+     "history": [
+      {
+       "date": "2026-12-07",
+       "price": 3752.78
+      }
+     ],
+     "url": "https://www.lazada.com.ph/products/anker-100w150w-charging-base-for-anker-prime-power-bank-i15465434253-s133057987120.html?",
+     "label": "HowCheng"
+    }
+   }
+  },
+  "anker-prime-power-bank-26-250m-up6d": {
+   "name": "Anker Prime Power Bank, 26,250mAh",
+   "variant": null,
+   "target": null,
+   "listings": {
+    "lbofag": {
+     "history": [
+      {
+       "date": "2026-12-07",
+       "price": 9995.0
+      }
+     ],
+     "url": "https://www.lazada.com.ph//products/i5358731876-s32036801436.html?spm=a2o42.cart.0.0.7b423e17jWdVtr&urlFlag=true&tradePath=%2CcartPriceDrop%2Ccart",
+     "label": "AnkerGlobal"
+    }
+   }
+  },
+  "anker-power-bank-10-000mah-fus-36cl": {
+   "name": "Anker Power Bank (10,000mAh, Fusion)",
+   "variant": null,
+   "target": null,
+   "listings": {
+    "l136ka": {
+     "history": [
+      {
+       "date": "2026-12-07",
+       "price": 2695.0
+      }
+     ],
+     "url": "https://www.lazada.com.ph//products/i4462018137-s26411915807.html?spm=a2o42.cart.0.0.7b423e17jWdVtr&urlFlag=true&tradePath=6000001%2Cpdp%2CcartPriceDrop%2Ccart",
+     "label": "AnkerGlobal"
+    }
+   }
   }
  },
  "currency": "₱",
- "updated": "2026-12-07T00:34+08:00"
+ "updated": "2026-12-07T01:33+08:00"
 }
