@@ -166,6 +166,23 @@
           "url": "https://www.lazada.com.ph//products/i337332088-s27851490301.html?spm=a2o42.cart.0.0.6e623e17Mv83Zr&urlFlag=true&tradePath=6000001%2Cpdp%2CcartPriceDrop%2Ccart"
         }
       ]
+    },
+    {
+      "id": "anker-charging-base-5idj",
+      "name": "Anker Charging Base",
+      "target": null,
+      "listings": [
+        {
+          "id": "l4irl0",
+          "label": "LWH",
+          "url": "https://www.lazada.com.ph//products/i15482837606-s133110759589.html?spm=a2o42.cart.0.0.7b423e17jWdVtr&urlFlag=true&tradePath=%2CcartPriceDrop%2Ccart"
+        },
+        {
+          "id": "lsrszg",
+          "label": "HowCheng",
+          "url": "https://www.lazada.com.ph/products/anker-100w150w-charging-base-for-anker-prime-power-bank-i15465434253-s133057987120.html?"
+        }
+      ]
     }
   ]
 }
