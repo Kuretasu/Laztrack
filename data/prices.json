@@ -8,6 +8,170 @@
     "main": {
      "history": [
       {
+       "date": "2026-10-19",
+       "price": 24268
+      },
+      {
+       "date": "2026-10-20",
+       "price": 24268
+      },
+      {
+       "date": "2026-10-21",
+       "price": 24268
+      },
+      {
+       "date": "2026-10-22",
+       "price": 24268
+      },
+      {
+       "date": "2026-10-23",
+       "price": 24268
+      },
+      {
+       "date": "2026-10-24",
+       "price": 24268
+      },
+      {
+       "date": "2026-10-25",
+       "price": 24268
+      },
+      {
+       "date": "2026-10-26",
+       "price": 24268
+      },
+      {
+       "date": "2026-10-27",
+       "price": 24268
+      },
+      {
+       "date": "2026-10-28",
+       "price": 24268
+      },
+      {
+       "date": "2026-10-29",
+       "price": 21628
+      },
+      {
+       "date": "2026-10-30",
+       "price": 21628
+      },
+      {
+       "date": "2026-10-31",
+       "price": 21628
+      },
+      {
+       "date": "2026-11-01",
+       "price": 24268
+      },
+      {
+       "date": "2026-11-02",
+       "price": 24268
+      },
+      {
+       "date": "2026-11-03",
+       "price": 24268
+      },
+      {
+       "date": "2026-11-04",
+       "price": 24268
+      },
+      {
+       "date": "2026-11-06",
+       "price": 22859
+      },
+      {
+       "date": "2026-11-07",
+       "price": 22859
+      },
+      {
+       "date": "2026-11-09",
+       "price": 22859
+      },
+      {
+       "date": "2026-11-10",
+       "price": 22508
+      },
+      {
+       "date": "2026-11-11",
+       "price": 21718
+      },
+      {
+       "date": "2026-11-12",
+       "price": 21718
+      },
+      {
+       "date": "2026-11-13",
+       "price": 21718
+      },
+      {
+       "date": "2026-11-15",
+       "price": 21628
+      },
+      {
+       "date": "2026-11-16",
+       "price": 21628
+      },
+      {
+       "date": "2026-11-17",
+       "price": 22668
+      },
+      {
+       "date": "2026-11-18",
+       "price": 22668
+      },
+      {
+       "date": "2026-11-19",
+       "price": 24025.32
+      },
+      {
+       "date": "2026-11-20",
+       "price": 24025.32
+      },
+      {
+       "date": "2026-11-21",
+       "price": 24025.32
+      },
+      {
+       "date": "2026-11-22",
+       "price": 24025.32
+      },
+      {
+       "date": "2026-11-23",
+       "price": 21910.36
+      },
+      {
+       "date": "2026-11-24",
+       "price": 21910.36
+      },
+      {
+       "date": "2026-11-25",
+       "price": 21910.36
+      },
+      {
+       "date": "2026-11-26",
+       "price": 22588
+      },
+      {
+       "date": "2026-11-27",
+       "price": 22362.12
+      },
+      {
+       "date": "2026-11-28",
+       "price": 21668
+      },
+      {
+       "date": "2026-11-29",
+       "price": 21668
+      },
+      {
+       "date": "2026-11-30",
+       "price": 21668
+      },
+      {
+       "date": "2026-12-02",
+       "price": 22136.24
+      },
+      {
        "date": "2026-12-03",
        "price": 22136.24
       },
@@ -17,15 +181,15 @@
       },
       {
        "date": "2026-12-05",
-       "price": 26024.0
+       "price": 26024
       },
       {
        "date": "2026-12-06",
-       "price": 26024.0
+       "price": 26024
       },
       {
        "date": "2026-12-07",
-       "price": 21588.0
+       "price": 21588
       }
      ],
      "url": "https://www.lazada.com.ph/products/seagate-ironwolf-35-256mb-nas-hard-disk-drive-capacity-2tb-4tb-6tb-8tb-10tb-12tb-nas-hdd-seagate-hard-disk-drive-with-3-years-data-recovery-service-i337332088-s27851490300.html?",
@@ -35,15 +199,15 @@
      "history": [
       {
        "date": "2026-12-05",
-       "price": 27999.0
+       "price": 27999
       },
       {
        "date": "2026-12-06",
-       "price": 27999.0
+       "price": 27999
       },
       {
        "date": "2026-12-07",
-       "price": 22399.0
+       "price": 22399
       }
      ],
      "url": "https://www.lazada.com.ph/products/seagate-ironwolf-35-256mb-nas-hard-disk-drive-capacity-2tb-4tb-6tb-8tb-10tb-12tb-nas-hdd-seagate-hard-disk-drive-with-3-years-data-recovery-service-i15459613678-s133038524576.html?",
@@ -53,15 +217,15 @@
      "history": [
       {
        "date": "2026-12-05",
-       "price": 27136.0
+       "price": 27136
       },
       {
        "date": "2026-12-06",
-       "price": 27136.0
+       "price": 27136
       },
       {
        "date": "2026-12-07",
-       "price": 21995.0
+       "price": 21995
       }
      ],
      "url": "https://www.lazada.com.ph/products/pdp-i15550155490.html?spm=a2o4l.searchlist.list.12.2f59314149oKnW",
@@ -77,20 +241,188 @@
     "main": {
      "history": [
       {
+       "date": "2026-10-19",
+       "price": 7990
+      },
+      {
+       "date": "2026-10-20",
+       "price": 7990
+      },
+      {
+       "date": "2026-10-21",
+       "price": 7990
+      },
+      {
+       "date": "2026-10-22",
+       "price": 7990
+      },
+      {
+       "date": "2026-10-23",
+       "price": 7990
+      },
+      {
+       "date": "2026-10-24",
+       "price": 7990
+      },
+      {
+       "date": "2026-10-25",
+       "price": 7990
+      },
+      {
+       "date": "2026-10-26",
+       "price": 7990
+      },
+      {
+       "date": "2026-10-27",
+       "price": 7990
+      },
+      {
+       "date": "2026-10-28",
+       "price": 7990
+      },
+      {
+       "date": "2026-10-29",
+       "price": 6495
+      },
+      {
+       "date": "2026-10-30",
+       "price": 6495
+      },
+      {
+       "date": "2026-10-31",
+       "price": 6495
+      },
+      {
+       "date": "2026-11-01",
+       "price": 7990
+      },
+      {
+       "date": "2026-11-02",
+       "price": 7990
+      },
+      {
+       "date": "2026-11-03",
+       "price": 7990
+      },
+      {
+       "date": "2026-11-04",
+       "price": 7990
+      },
+      {
+       "date": "2026-11-06",
+       "price": 6495
+      },
+      {
+       "date": "2026-11-07",
+       "price": 6495
+      },
+      {
+       "date": "2026-11-09",
+       "price": 6495
+      },
+      {
+       "date": "2026-11-10",
+       "price": 6090
+      },
+      {
+       "date": "2026-11-11",
+       "price": 5700
+      },
+      {
+       "date": "2026-11-12",
+       "price": 5700
+      },
+      {
+       "date": "2026-11-13",
+       "price": 5700
+      },
+      {
+       "date": "2026-11-15",
+       "price": 6499
+      },
+      {
+       "date": "2026-11-16",
+       "price": 6499
+      },
+      {
+       "date": "2026-11-17",
+       "price": 7990
+      },
+      {
+       "date": "2026-11-18",
+       "price": 7990
+      },
+      {
+       "date": "2026-11-19",
+       "price": 7990
+      },
+      {
+       "date": "2026-11-20",
+       "price": 7990
+      },
+      {
+       "date": "2026-11-21",
+       "price": 7990
+      },
+      {
+       "date": "2026-11-22",
+       "price": 7990
+      },
+      {
+       "date": "2026-11-23",
+       "price": 7830.2
+      },
+      {
+       "date": "2026-11-24",
+       "price": 7830.2
+      },
+      {
+       "date": "2026-11-25",
+       "price": 7830.2
+      },
+      {
+       "date": "2026-11-26",
+       "price": 7990
+      },
+      {
+       "date": "2026-11-27",
+       "price": 7990
+      },
+      {
+       "date": "2026-11-28",
+       "price": 6499
+      },
+      {
+       "date": "2026-11-29",
+       "price": 6499
+      },
+      {
+       "date": "2026-11-30",
+       "price": 6499
+      },
+      {
+       "date": "2026-12-02",
+       "price": 7990
+      },
+      {
+       "date": "2026-12-03",
+       "price": 7990
+      },
+      {
        "date": "2026-12-04",
-       "price": 7990.0
+       "price": 7990
       },
       {
        "date": "2026-12-05",
-       "price": 11690.0
+       "price": 11690
       },
       {
        "date": "2026-12-06",
-       "price": 11690.0
+       "price": 11690
       },
       {
        "date": "2026-12-07",
-       "price": 6495.0
+       "price": 6495
       }
      ],
      "url": "https://www.lazada.com.ph//products/i5005481651-s29270255747.html?spm=a2o42.cart.0.0.7b423e17jWdVtr&urlFlag=true&tradePath=%2CcartPriceDrop%2Ccart",
@@ -100,15 +432,15 @@
      "history": [
       {
        "date": "2026-12-05",
-       "price": 11690.0
+       "price": 11690
       },
       {
        "date": "2026-12-06",
-       "price": 11690.0
+       "price": 11690
       },
       {
        "date": "2026-12-07",
-       "price": 6495.0
+       "price": 6495
       }
      ],
      "url": "https://www.lazada.com.ph/products/pdp-i5178921958.html?spm=a2o4l.searchlist.list.6.12d8526dMbe7lY",
@@ -118,15 +450,15 @@
      "history": [
       {
        "date": "2026-12-05",
-       "price": 11690.0
+       "price": 11690
       },
       {
        "date": "2026-12-06",
-       "price": 11690.0
+       "price": 11690
       },
       {
        "date": "2026-12-07",
-       "price": 6495.0
+       "price": 6495
       }
      ],
      "url": "https://www.lazada.com.ph/products/pdp-i5005653390.html?spm=a2o4l.searchlist.list.8.12d8526dMbe7lY",
@@ -136,15 +468,15 @@
      "history": [
       {
        "date": "2026-12-05",
-       "price": 7990.0
+       "price": 7990
       },
       {
        "date": "2026-12-06",
-       "price": 7990.0
+       "price": 7990
       },
       {
        "date": "2026-12-07",
-       "price": 7990.0
+       "price": 7990
       }
      ],
      "url": "https://www.lazada.com.ph/products/pdp-i5089664175.html?spm=a2o4l.searchlist.list.155.12d8526dMbe7lY",
@@ -160,20 +492,100 @@
     "main": {
      "history": [
       {
+       "date": "2026-11-01",
+       "price": 43990
+      },
+      {
+       "date": "2026-11-02",
+       "price": 43990
+      },
+      {
+       "date": "2026-11-03",
+       "price": 43990
+      },
+      {
+       "date": "2026-11-04",
+       "price": 43990
+      },
+      {
+       "date": "2026-11-06",
+       "price": 42760.2
+      },
+      {
+       "date": "2026-11-07",
+       "price": 43110.2
+      },
+      {
+       "date": "2026-11-09",
+       "price": 43110.2
+      },
+      {
+       "date": "2026-11-10",
+       "price": 39640
+      },
+      {
+       "date": "2026-11-11",
+       "price": 38850
+      },
+      {
+       "date": "2026-11-12",
+       "price": 39050
+      },
+      {
+       "date": "2026-11-23",
+       "price": 53535
+      },
+      {
+       "date": "2026-11-24",
+       "price": 53535
+      },
+      {
+       "date": "2026-11-25",
+       "price": 51435
+      },
+      {
+       "date": "2026-11-26",
+       "price": 51935
+      },
+      {
+       "date": "2026-11-27",
+       "price": 51443.95
+      },
+      {
+       "date": "2026-11-28",
+       "price": 39990
+      },
+      {
+       "date": "2026-11-29",
+       "price": 39990
+      },
+      {
+       "date": "2026-11-30",
+       "price": 53535
+      },
+      {
+       "date": "2026-12-02",
+       "price": 52464.3
+      },
+      {
+       "date": "2026-12-03",
+       "price": 52464.3
+      },
+      {
        "date": "2026-12-04",
        "price": 52464.3
       },
       {
        "date": "2026-12-05",
-       "price": 53535.0
+       "price": 53535
       },
       {
        "date": "2026-12-06",
-       "price": 53535.0
+       "price": 53535
       },
       {
        "date": "2026-12-07",
-       "price": 39990.0
+       "price": 39990
       }
      ],
      "url": "https://www.lazada.com.ph//products/i5407631282-s32417704404.html?spm=a2o42.cart.0.0.6e623e17t58J9k&urlFlag=true&tradePath=%2CcartPriceDrop%2Ccart",
@@ -183,15 +595,15 @@
      "history": [
       {
        "date": "2026-12-05",
-       "price": 50990.0
+       "price": 50990
       },
       {
        "date": "2026-12-06",
-       "price": 50990.0
+       "price": 50990
       },
       {
        "date": "2026-12-07",
-       "price": 50990.0
+       "price": 50990
       }
      ],
      "url": "https://www.lazada.com.ph/products/pdp-i15562981322.html?spm=a2o4l.searchlist.list.19.76d453d4ba80Ws",
@@ -211,7 +623,7 @@
      "history": [
       {
        "date": "2026-12-07",
-       "price": 50990.0
+       "price": 50990
       }
      ],
      "url": "https://s.lazada.com.ph/s.0Tgg4q?t=p-iGuvIRE-s2LM8ivW",
@@ -227,20 +639,136 @@
     "main": {
      "history": [
       {
+       "date": "2026-11-01",
+       "price": 66990
+      },
+      {
+       "date": "2026-11-02",
+       "price": 66990
+      },
+      {
+       "date": "2026-11-03",
+       "price": 66990
+      },
+      {
+       "date": "2026-11-04",
+       "price": 66990
+      },
+      {
+       "date": "2026-11-06",
+       "price": 64295.35
+      },
+      {
+       "date": "2026-11-07",
+       "price": 64645.35
+      },
+      {
+       "date": "2026-11-09",
+       "price": 64645.35
+      },
+      {
+       "date": "2026-11-10",
+       "price": 58290.5
+      },
+      {
+       "date": "2026-11-11",
+       "price": 57500.5
+      },
+      {
+       "date": "2026-11-12",
+       "price": 61050
+      },
+      {
+       "date": "2026-11-13",
+       "price": 60700
+      },
+      {
+       "date": "2026-11-15",
+       "price": 61990
+      },
+      {
+       "date": "2026-11-16",
+       "price": 61990
+      },
+      {
+       "date": "2026-11-17",
+       "price": 65390
+      },
+      {
+       "date": "2026-11-18",
+       "price": 65390
+      },
+      {
+       "date": "2026-11-19",
+       "price": 64890
+      },
+      {
+       "date": "2026-11-20",
+       "price": 64890
+      },
+      {
+       "date": "2026-11-21",
+       "price": 65390
+      },
+      {
+       "date": "2026-11-22",
+       "price": 65390
+      },
+      {
+       "date": "2026-11-23",
+       "price": 65390
+      },
+      {
+       "date": "2026-11-24",
+       "price": 65390
+      },
+      {
+       "date": "2026-11-25",
+       "price": 64890
+      },
+      {
+       "date": "2026-11-26",
+       "price": 65390
+      },
+      {
+       "date": "2026-11-27",
+       "price": 64890
+      },
+      {
+       "date": "2026-11-28",
+       "price": 61990
+      },
+      {
+       "date": "2026-11-29",
+       "price": 61990
+      },
+      {
+       "date": "2026-11-30",
+       "price": 61990
+      },
+      {
+       "date": "2026-12-02",
+       "price": 65650.2
+      },
+      {
+       "date": "2026-12-03",
+       "price": 65650.2
+      },
+      {
        "date": "2026-12-04",
        "price": 65650.2
       },
       {
        "date": "2026-12-05",
-       "price": 89990.0
+       "price": 89990
       },
       {
        "date": "2026-12-06",
-       "price": 89990.0
+       "price": 89990
       },
       {
        "date": "2026-12-07",
-       "price": 61990.0
+       "price": 61990
       }
      ],
      "url": "https://www.lazada.com.ph//products/i5407685208-s32418013602.html?spm=a2o42.cart.0.0.6e623e174ExXiD&urlFlag=true&tradePath=6000001%2Cpdp%2CcartPriceDrop%2Ccart",
@@ -250,15 +778,15 @@
      "history": [
       {
        "date": "2026-12-05",
-       "price": 80390.0
+       "price": 80390
       },
       {
        "date": "2026-12-06",
-       "price": 80390.0
+       "price": 80390
       },
       {
        "date": "2026-12-07",
-       "price": 61990.0
+       "price": 61990
       }
      ],
      "url": "https://www.lazada.com.ph/products/anker-solix-c2000-gen-2-bp2000-expansion-battery-portable-power-station-bundle-5-year-local-warranty-i15471234861-s133084374363.html?",
@@ -268,15 +796,15 @@
      "history": [
       {
        "date": "2026-12-05",
-       "price": 66990.0
+       "price": 66990
       },
       {
        "date": "2026-12-06",
-       "price": 66990.0
+       "price": 66990
       },
       {
        "date": "2026-12-07",
-       "price": 66990.0
+       "price": 66990
       }
      ],
      "url": "https://www.lazada.com.ph/products/pdp-i15499231980.html?spm=a2o4l.searchlist.list.145.717027f4MiZ35L",
@@ -292,20 +820,184 @@
     "main": {
      "history": [
       {
+       "date": "2026-10-19",
+       "price": 46790
+      },
+      {
+       "date": "2026-10-20",
+       "price": 46790
+      },
+      {
+       "date": "2026-10-21",
+       "price": 46790
+      },
+      {
+       "date": "2026-10-22",
+       "price": 46790
+      },
+      {
+       "date": "2026-10-23",
+       "price": 46790
+      },
+      {
+       "date": "2026-10-24",
+       "price": 46790
+      },
+      {
+       "date": "2026-10-25",
+       "price": 46790
+      },
+      {
+       "date": "2026-10-26",
+       "price": 46790
+      },
+      {
+       "date": "2026-10-27",
+       "price": 46790
+      },
+      {
+       "date": "2026-10-28",
+       "price": 46790
+      },
+      {
+       "date": "2026-10-29",
+       "price": 46790
+      },
+      {
+       "date": "2026-10-30",
+       "price": 46790
+      },
+      {
+       "date": "2026-10-31",
+       "price": 46790
+      },
+      {
+       "date": "2026-11-01",
+       "price": 44450.5
+      },
+      {
+       "date": "2026-11-02",
+       "price": 44450.5
+      },
+      {
+       "date": "2026-11-03",
+       "price": 44450.5
+      },
+      {
+       "date": "2026-11-04",
+       "price": 44450.5
+      },
+      {
+       "date": "2026-11-06",
+       "price": 43490
+      },
+      {
+       "date": "2026-11-07",
+       "price": 43490
+      },
+      {
+       "date": "2026-11-09",
+       "price": 43490
+      },
+      {
+       "date": "2026-11-10",
+       "price": 43490
+      },
+      {
+       "date": "2026-11-11",
+       "price": 40490
+      },
+      {
+       "date": "2026-11-12",
+       "price": 40490
+      },
+      {
+       "date": "2026-11-13",
+       "price": 40670
+      },
+      {
+       "date": "2026-11-15",
+       "price": 43490
+      },
+      {
+       "date": "2026-11-16",
+       "price": 46790
+      },
+      {
+       "date": "2026-11-17",
+       "price": 45386.3
+      },
+      {
+       "date": "2026-11-18",
+       "price": 45190
+      },
+      {
+       "date": "2026-11-19",
+       "price": 46790
+      },
+      {
+       "date": "2026-11-20",
+       "price": 46790
+      },
+      {
+       "date": "2026-11-21",
+       "price": 46790
+      },
+      {
+       "date": "2026-11-22",
+       "price": 46790
+      },
+      {
+       "date": "2026-11-23",
+       "price": 45854.2
+      },
+      {
+       "date": "2026-11-24",
+       "price": 45854.2
+      },
+      {
+       "date": "2026-11-25",
+       "price": 45854.2
+      },
+      {
+       "date": "2026-11-26",
+       "price": 46790
+      },
+      {
+       "date": "2026-11-27",
+       "price": 46790
+      },
+      {
+       "date": "2026-11-29",
+       "price": 46790
+      },
+      {
+       "date": "2026-11-30",
+       "price": 46790
+      },
+      {
+       "date": "2026-12-02",
+       "price": 46790
+      },
+      {
+       "date": "2026-12-03",
+       "price": 46790
+      },
+      {
        "date": "2026-12-04",
-       "price": 46790.0
+       "price": 46790
       },
       {
        "date": "2026-12-05",
-       "price": 46790.0
+       "price": 46790
       },
       {
        "date": "2026-12-06",
-       "price": 46790.0
+       "price": 46790
       },
       {
        "date": "2026-12-07",
-       "price": 46790.0
+       "price": 46790
       }
      ],
      "url": "https://www.lazada.com.ph/products/pdp-i15459771177-s133249046856.html?c=&channelLpJumpArgs=&clickTrackInfo=query%253Ainsta%252B360%252Bluna%252Bultra%253Bnid%253A15459771177%253Bsrc%253ALazadaMainSrp%253Brn%253Ad78c004f15641721d65709f104b8f30c%253Bregion%253Aph%253Bsku%253A15459771177_PH%253Bprice%253A46790%253Bclient%253Adesktop%253Bsupplier_id%253A500174652107%253Bsession_id%253A%253Bbiz_source%253Ah5_internal%253Bslot%253A0%253Butlog_bucket_id%253A470687%253Basc_category_id%253A11134%253Bitem_id%253A15459771177%253Bsku_id%253A133249046856%253Bshop_id%253A2164940%253BtemplateInfo%253A107881_E%2523-1_A3_C%2523&freeshipping=1&fs_ab=2&fuse_fs=&lang=en&location=Laguna&price=4.679E%204&priceCompare=skuId%3A133249046856%3Bsource%3Alazada-search-voucher%3Bsn%3Ad78c004f15641721d65709f104b8f30c%3BoriginPrice%3A4679000%3BdisplayPrice%3A4679000%3BisGray%3Afalse%3BsinglePromotionId%3A-1%3BsingleToolCode%3AmockedSalePrice%3BvoucherPricePlugin%3A0%3Btimestamp%3A1792423522280&ratingscore=5.0&request_id=d78c004f15641721d65709f104b8f30c&review=20&sale=28&search=1&source=search&spm=a2o4l.searchlist.list.0&stock=1",
@@ -315,15 +1007,15 @@
      "history": [
       {
        "date": "2026-12-05",
-       "price": 46990.0
+       "price": 46990
       },
       {
        "date": "2026-12-06",
-       "price": 46990.0
+       "price": 46990
       },
       {
        "date": "2026-12-07",
-       "price": 46990.0
+       "price": 46990
       }
      ],
      "url": "https://www.lazada.com.ph/products/insta360-luna-ultra-8k-leica-dual-lens-gimbal-camera-i15511637559-s133209371004.html?",
@@ -333,15 +1025,15 @@
      "history": [
       {
        "date": "2026-12-05",
-       "price": 46990.0
+       "price": 46990
       },
       {
        "date": "2026-12-06",
-       "price": 46990.0
+       "price": 46990
       },
       {
        "date": "2026-12-07",
-       "price": 46990.0
+       "price": 46990
       }
      ],
      "url": "https://www.lazada.com.ph/products/altitude-insta360-luna-ultra-8k-leica-dual-lens-gimbal-camera-i15519855327-s133239027289.html?",
@@ -351,15 +1043,15 @@
      "history": [
       {
        "date": "2026-12-05",
-       "price": 46790.0
+       "price": 46790
       },
       {
        "date": "2026-12-06",
-       "price": 46790.0
+       "price": 46790
       },
       {
        "date": "2026-12-07",
-       "price": 46790.0
+       "price": 46790
       }
      ],
      "url": "https://www.lazada.com.ph/products/urban-gadgets-insta360-luna-ultra-8k-leica-dual-lens-gimbal-camera-i15520182867-s133249138490.html?",
@@ -369,7 +1061,7 @@
      "history": [
       {
        "date": "2026-12-07",
-       "price": 51469.0
+       "price": 51469
       }
      ],
      "url": "https://s.lazada.com.ph/s.0Tggdc?t=p-iH1bl1G-s2LlElXR",
@@ -385,20 +1077,136 @@
     "main": {
      "history": [
       {
+       "date": "2026-11-01",
+       "price": 59990
+      },
+      {
+       "date": "2026-11-02",
+       "price": 59990
+      },
+      {
+       "date": "2026-11-03",
+       "price": 59990
+      },
+      {
+       "date": "2026-11-04",
+       "price": 59990
+      },
+      {
+       "date": "2026-11-06",
+       "price": 58990
+      },
+      {
+       "date": "2026-11-07",
+       "price": 58990
+      },
+      {
+       "date": "2026-11-09",
+       "price": 58990
+      },
+      {
+       "date": "2026-11-10",
+       "price": 56490
+      },
+      {
+       "date": "2026-11-11",
+       "price": 57200
+      },
+      {
+       "date": "2026-11-12",
+       "price": 57200
+      },
+      {
+       "date": "2026-11-13",
+       "price": 57200
+      },
+      {
+       "date": "2026-11-15",
+       "price": 58990
+      },
+      {
+       "date": "2026-11-16",
+       "price": 58990
+      },
+      {
+       "date": "2026-11-17",
+       "price": 59990
+      },
+      {
+       "date": "2026-11-18",
+       "price": 59990
+      },
+      {
+       "date": "2026-11-19",
+       "price": 59990
+      },
+      {
+       "date": "2026-11-20",
+       "price": 59990
+      },
+      {
+       "date": "2026-11-21",
+       "price": 59990
+      },
+      {
+       "date": "2026-11-22",
+       "price": 59990
+      },
+      {
+       "date": "2026-11-23",
+       "price": 58790.2
+      },
+      {
+       "date": "2026-11-24",
+       "price": 63695.1
+      },
+      {
+       "date": "2026-11-25",
+       "price": 63695.1
+      },
+      {
+       "date": "2026-11-26",
+       "price": 64995
+      },
+      {
+       "date": "2026-11-27",
+       "price": 63395
+      },
+      {
+       "date": "2026-11-28",
+       "price": 64995
+      },
+      {
+       "date": "2026-11-29",
+       "price": 64995
+      },
+      {
+       "date": "2026-11-30",
+       "price": 64995
+      },
+      {
+       "date": "2026-12-02",
+       "price": 63395
+      },
+      {
+       "date": "2026-12-03",
+       "price": 63395
+      },
+      {
        "date": "2026-12-04",
-       "price": 63395.0
+       "price": 63395
       },
       {
        "date": "2026-12-05",
-       "price": 90995.0
+       "price": 90995
       },
       {
        "date": "2026-12-06",
-       "price": 90995.0
+       "price": 90995
       },
       {
        "date": "2026-12-07",
-       "price": 64995.0
+       "price": 64995
       }
      ],
      "url": "https://www.lazada.com.ph//products/i4244172865-s23673973816.html?spm=a2o42.cart.0.0.6e623e17Q1PT8R&urlFlag=true&tradePath=%2Ccart%2CcartPriceDrop",
@@ -414,20 +1222,104 @@
     "main": {
      "history": [
       {
+       "date": "2026-11-11",
+       "price": 14200
+      },
+      {
+       "date": "2026-11-12",
+       "price": 14200
+      },
+      {
+       "date": "2026-11-13",
+       "price": 14200
+      },
+      {
+       "date": "2026-11-15",
+       "price": 14990
+      },
+      {
+       "date": "2026-11-16",
+       "price": 14990
+      },
+      {
+       "date": "2026-11-17",
+       "price": 14095.3
+      },
+      {
+       "date": "2026-11-18",
+       "price": 14995
+      },
+      {
+       "date": "2026-11-19",
+       "price": 14995
+      },
+      {
+       "date": "2026-11-20",
+       "price": 14995
+      },
+      {
+       "date": "2026-11-21",
+       "price": 14695.1
+      },
+      {
+       "date": "2026-11-22",
+       "price": 14545.15
+      },
+      {
+       "date": "2026-11-23",
+       "price": 14545.15
+      },
+      {
+       "date": "2026-11-24",
+       "price": 14545.15
+      },
+      {
+       "date": "2026-11-25",
+       "price": 14545.15
+      },
+      {
+       "date": "2026-11-26",
+       "price": 14695.1
+      },
+      {
+       "date": "2026-11-27",
+       "price": 14695.1
+      },
+      {
+       "date": "2026-11-28",
+       "price": 13990
+      },
+      {
+       "date": "2026-11-29",
+       "price": 13990
+      },
+      {
+       "date": "2026-11-30",
+       "price": 13990
+      },
+      {
+       "date": "2026-12-02",
+       "price": 14695.1
+      },
+      {
+       "date": "2026-12-03",
+       "price": 14695.1
+      },
+      {
        "date": "2026-12-04",
        "price": 14695.1
       },
       {
        "date": "2026-12-05",
-       "price": 25195.0
+       "price": 25195
       },
       {
        "date": "2026-12-06",
-       "price": 25195.0
+       "price": 25195
       },
       {
        "date": "2026-12-07",
-       "price": 13990.0
+       "price": 13990
       }
      ],
      "url": "https://www.lazada.com.ph/products/pdp-i15524849548-s133259719432.html?c=&channelLpJumpArgs=&clickTrackInfo=query%253Asteam%252Bcontroller%253Bnid%253A15524849548%253Bsrc%253ALazadaMainSrp%253Brn%253Aa88f08d1fc6ea5f1c566a55e7aa504f4%253Bregion%253Aph%253Bsku%253A15524849548_PH%253Bprice%253A14990%253Bclient%253Adesktop%253Bsupplier_id%253A100159544%253Bsession_id%253A%253Bbiz_source%253Ah5_hp%253Bslot%253A0%253Butlog_bucket_id%253A470687%253Basc_category_id%253A10100431%253Bitem_id%253A15524849548%253Bsku_id%253A133259719432%253Bshop_id%253A180001%253BtemplateInfo%253A107881_E%2523-1_A3_C%2523&freeshipping=1&fs_ab=2&fuse_fs=&lang=en&location=Metro%20Manila~Taguig&price=1.499E%204&priceCompare=skuId%3A133259719432%3Bsource%3Alazada-search-voucher%3Bsn%3Aa88f08d1fc6ea5f1c566a55e7aa504f4%3BoriginPrice%3A1499000%3BdisplayPrice%3A1499000%3BisGray%3Afalse%3BsinglePromotionId%3A900001582995004%3BsingleToolCode%3ApromPrice%3BvoucherPricePlugin%3A0%3Btimestamp%3A1794395990038&ratingscore=5.0&request_id=a88f08d1fc6ea5f1c566a55e7aa504f4&review=4&sale=10&search=1&source=search&spm=a2o4l.searchlist.list.0&stock=1",
@@ -443,20 +1335,188 @@
     "main": {
      "history": [
       {
+       "date": "2026-10-19",
+       "price": 16990
+      },
+      {
+       "date": "2026-10-20",
+       "price": 16990
+      },
+      {
+       "date": "2026-10-21",
+       "price": 16990
+      },
+      {
+       "date": "2026-10-22",
+       "price": 16990
+      },
+      {
+       "date": "2026-10-23",
+       "price": 19990
+      },
+      {
+       "date": "2026-10-24",
+       "price": 19990
+      },
+      {
+       "date": "2026-10-25",
+       "price": 19990
+      },
+      {
+       "date": "2026-10-26",
+       "price": 19990
+      },
+      {
+       "date": "2026-10-27",
+       "price": 19990
+      },
+      {
+       "date": "2026-10-28",
+       "price": 19990
+      },
+      {
+       "date": "2026-10-29",
+       "price": 19990
+      },
+      {
+       "date": "2026-10-30",
+       "price": 19990
+      },
+      {
+       "date": "2026-10-31",
+       "price": 19990
+      },
+      {
+       "date": "2026-11-01",
+       "price": 20590
+      },
+      {
+       "date": "2026-11-02",
+       "price": 20590
+      },
+      {
+       "date": "2026-11-03",
+       "price": 20590
+      },
+      {
+       "date": "2026-11-04",
+       "price": 20590
+      },
+      {
+       "date": "2026-11-06",
+       "price": 20590
+      },
+      {
+       "date": "2026-11-07",
+       "price": 20590
+      },
+      {
+       "date": "2026-11-09",
+       "price": 20590
+      },
+      {
+       "date": "2026-11-10",
+       "price": 19990
+      },
+      {
+       "date": "2026-11-11",
+       "price": 17800
+      },
+      {
+       "date": "2026-11-12",
+       "price": 17800
+      },
+      {
+       "date": "2026-11-13",
+       "price": 17800
+      },
+      {
+       "date": "2026-11-15",
+       "price": 18590
+      },
+      {
+       "date": "2026-11-16",
+       "price": 20590
+      },
+      {
+       "date": "2026-11-17",
+       "price": 23390
+      },
+      {
+       "date": "2026-11-18",
+       "price": 20590
+      },
+      {
+       "date": "2026-11-19",
+       "price": 20384.1
+      },
+      {
+       "date": "2026-11-20",
+       "price": 20590
+      },
+      {
+       "date": "2026-11-21",
+       "price": 20590
+      },
+      {
+       "date": "2026-11-22",
+       "price": 20384.1
+      },
+      {
+       "date": "2026-11-23",
+       "price": 20384.1
+      },
+      {
+       "date": "2026-11-24",
+       "price": 20384.1
+      },
+      {
+       "date": "2026-11-25",
+       "price": 20384.1
+      },
+      {
+       "date": "2026-11-26",
+       "price": 19090
+      },
+      {
+       "date": "2026-11-27",
+       "price": 18590
+      },
+      {
+       "date": "2026-11-28",
+       "price": 18590
+      },
+      {
+       "date": "2026-11-29",
+       "price": 18590
+      },
+      {
+       "date": "2026-11-30",
+       "price": 18590
+      },
+      {
+       "date": "2026-12-02",
+       "price": 20295
+      },
+      {
+       "date": "2026-12-03",
+       "price": 20295
+      },
+      {
        "date": "2026-12-04",
-       "price": 20295.0
+       "price": 20295
       },
       {
        "date": "2026-12-05",
-       "price": 23390.0
+       "price": 23390
       },
       {
        "date": "2026-12-06",
-       "price": 23390.0
+       "price": 23390
       },
       {
        "date": "2026-12-07",
-       "price": 20500.0
+       "price": 20500
       }
      ],
      "url": "https://www.lazada.com.ph//products/i4139465072-s23027111589.html?spm=a2o42.cart.0.0.48513e17l6hOMp&urlFlag=true&tradePath=omDtlJfy%2Cpdp%2CcartPriceDrop%2Ccart",
@@ -472,20 +1532,188 @@
     "main": {
      "history": [
       {
+       "date": "2026-10-19",
+       "price": 27990
+      },
+      {
+       "date": "2026-10-20",
+       "price": 27990
+      },
+      {
+       "date": "2026-10-21",
+       "price": 27990
+      },
+      {
+       "date": "2026-10-22",
+       "price": 27990
+      },
+      {
+       "date": "2026-10-23",
+       "price": 27990
+      },
+      {
+       "date": "2026-10-24",
+       "price": 27990
+      },
+      {
+       "date": "2026-10-25",
+       "price": 27990
+      },
+      {
+       "date": "2026-10-26",
+       "price": 27990
+      },
+      {
+       "date": "2026-10-27",
+       "price": 27990
+      },
+      {
+       "date": "2026-10-28",
+       "price": 27990
+      },
+      {
+       "date": "2026-10-29",
+       "price": 27990
+      },
+      {
+       "date": "2026-10-30",
+       "price": 27990
+      },
+      {
+       "date": "2026-10-31",
+       "price": 27990
+      },
+      {
+       "date": "2026-11-01",
+       "price": 27990
+      },
+      {
+       "date": "2026-11-02",
+       "price": 27990
+      },
+      {
+       "date": "2026-11-03",
+       "price": 27990
+      },
+      {
+       "date": "2026-11-04",
+       "price": 27990
+      },
+      {
+       "date": "2026-11-06",
+       "price": 35436.4
+      },
+      {
+       "date": "2026-11-07",
+       "price": 35436.4
+      },
+      {
+       "date": "2026-11-09",
+       "price": 27990
+      },
+      {
+       "date": "2026-11-10",
+       "price": 27990
+      },
+      {
+       "date": "2026-11-11",
+       "price": 27200
+      },
+      {
+       "date": "2026-11-12",
+       "price": 27200
+      },
+      {
+       "date": "2026-11-13",
+       "price": 27200
+      },
+      {
+       "date": "2026-11-15",
+       "price": 27990
+      },
+      {
+       "date": "2026-11-16",
+       "price": 27990
+      },
+      {
+       "date": "2026-11-17",
+       "price": 27990
+      },
+      {
+       "date": "2026-11-18",
+       "price": 27990
+      },
+      {
+       "date": "2026-11-19",
+       "price": 27710.1
+      },
+      {
+       "date": "2026-11-20",
+       "price": 27710.1
+      },
+      {
+       "date": "2026-11-21",
+       "price": 27710.1
+      },
+      {
+       "date": "2026-11-22",
+       "price": 27710.1
+      },
+      {
+       "date": "2026-11-23",
+       "price": 26390
+      },
+      {
+       "date": "2026-11-24",
+       "price": 26390
+      },
+      {
+       "date": "2026-11-25",
+       "price": 26390
+      },
+      {
+       "date": "2026-11-26",
+       "price": 26590.5
+      },
+      {
+       "date": "2026-11-27",
+       "price": 26590.5
+      },
+      {
+       "date": "2026-11-28",
+       "price": 27990
+      },
+      {
+       "date": "2026-11-29",
+       "price": 27990
+      },
+      {
+       "date": "2026-11-30",
+       "price": 27990
+      },
+      {
+       "date": "2026-12-02",
+       "price": 27990
+      },
+      {
+       "date": "2026-12-03",
+       "price": 37180
+      },
+      {
        "date": "2026-12-04",
        "price": 27710.1
       },
       {
        "date": "2026-12-05",
-       "price": 27990.0
+       "price": 27990
       },
       {
        "date": "2026-12-06",
-       "price": 27990.0
+       "price": 27990
       },
       {
        "date": "2026-12-07",
-       "price": 27990.0
+       "price": 27990
       }
      ],
      "url": "https://www.lazada.com.ph//products/i15468301944-s133068105620.html?spm=a2o42.cart.0.0.48513e17l6hOMp&urlFlag=true&tradePath=%2CcartPriceDrop%2Ccart",
@@ -501,16 +1729,136 @@
     "l0m31v": {
      "history": [
       {
+       "date": "2026-11-01",
+       "price": 31148
+      },
+      {
+       "date": "2026-11-02",
+       "price": 31148
+      },
+      {
+       "date": "2026-11-03",
+       "price": 31148
+      },
+      {
+       "date": "2026-11-04",
+       "price": 31148
+      },
+      {
+       "date": "2026-11-06",
+       "price": 31148
+      },
+      {
+       "date": "2026-11-07",
+       "price": 31148
+      },
+      {
+       "date": "2026-11-09",
+       "price": 31148
+      },
+      {
+       "date": "2026-11-10",
+       "price": 31148
+      },
+      {
+       "date": "2026-11-11",
+       "price": 31148
+      },
+      {
+       "date": "2026-11-12",
+       "price": 31148
+      },
+      {
+       "date": "2026-11-13",
+       "price": 31148
+      },
+      {
+       "date": "2026-11-15",
+       "price": 30445
+      },
+      {
+       "date": "2026-11-16",
+       "price": 30445
+      },
+      {
+       "date": "2026-11-17",
+       "price": 29548
+      },
+      {
+       "date": "2026-11-18",
+       "price": 29548
+      },
+      {
+       "date": "2026-11-19",
+       "price": 30836.52
+      },
+      {
+       "date": "2026-11-20",
+       "price": 30836.52
+      },
+      {
+       "date": "2026-11-21",
+       "price": 30836.52
+      },
+      {
+       "date": "2026-11-22",
+       "price": 30836.52
+      },
+      {
+       "date": "2026-11-23",
+       "price": 29534.56
+      },
+      {
+       "date": "2026-11-24",
+       "price": 29534.56
+      },
+      {
+       "date": "2026-11-25",
+       "price": 29534.56
+      },
+      {
+       "date": "2026-11-26",
+       "price": 30448
+      },
+      {
+       "date": "2026-11-27",
+       "price": 30143.52
+      },
+      {
+       "date": "2026-11-28",
+       "price": 29207
+      },
+      {
+       "date": "2026-11-29",
+       "price": 29207
+      },
+      {
+       "date": "2026-11-30",
+       "price": 29207
+      },
+      {
+       "date": "2026-12-02",
+       "price": 29839.04
+      },
+      {
+       "date": "2026-12-03",
+       "price": 29839.04
+      },
+      {
+       "date": "2026-12-04",
+       "price": 28026.04
+      },
+      {
        "date": "2026-12-05",
-       "price": 33401.0
+       "price": 33401
       },
       {
        "date": "2026-12-06",
-       "price": 33401.0
+       "price": 33401
       },
       {
        "date": "2026-12-07",
-       "price": 28598.0
+       "price": 28598
       }
      ],
      "url": "https://www.lazada.com.ph//products/i337332088-s27851490301.html?spm=a2o42.cart.0.0.6e623e17Mv83Zr&urlFlag=true&tradePath=6000001%2Cpdp%2CcartPriceDrop%2Ccart",
@@ -526,8 +1874,180 @@
     "l4irl0": {
      "history": [
       {
+       "date": "2026-10-19",
+       "price": 4149
+      },
+      {
+       "date": "2026-10-20",
+       "price": 4149
+      },
+      {
+       "date": "2026-10-21",
+       "price": 4149
+      },
+      {
+       "date": "2026-10-22",
+       "price": 4149
+      },
+      {
+       "date": "2026-10-23",
+       "price": 4149
+      },
+      {
+       "date": "2026-10-24",
+       "price": 4149
+      },
+      {
+       "date": "2026-10-25",
+       "price": 4149
+      },
+      {
+       "date": "2026-10-26",
+       "price": 4149
+      },
+      {
+       "date": "2026-10-27",
+       "price": 4149
+      },
+      {
+       "date": "2026-10-28",
+       "price": 4149
+      },
+      {
+       "date": "2026-10-29",
+       "price": 4086
+      },
+      {
+       "date": "2026-10-30",
+       "price": 4086
+      },
+      {
+       "date": "2026-10-31",
+       "price": 4086
+      },
+      {
+       "date": "2026-11-01",
+       "price": 4149
+      },
+      {
+       "date": "2026-11-02",
+       "price": 4149
+      },
+      {
+       "date": "2026-11-03",
+       "price": 4149
+      },
+      {
+       "date": "2026-11-04",
+       "price": 4149
+      },
+      {
+       "date": "2026-11-06",
+       "price": 4149
+      },
+      {
+       "date": "2026-11-07",
+       "price": 4149
+      },
+      {
+       "date": "2026-11-09",
+       "price": 4149
+      },
+      {
+       "date": "2026-11-10",
+       "price": 3941.55
+      },
+      {
+       "date": "2026-11-11",
+       "price": 3401.55
+      },
+      {
+       "date": "2026-11-12",
+       "price": 3401.55
+      },
+      {
+       "date": "2026-11-13",
+       "price": 3401.55
+      },
+      {
+       "date": "2026-11-15",
+       "price": 4149
+      },
+      {
+       "date": "2026-11-16",
+       "price": 4149
+      },
+      {
+       "date": "2026-11-17",
+       "price": 4149
+      },
+      {
+       "date": "2026-11-18",
+       "price": 4149
+      },
+      {
+       "date": "2026-11-19",
+       "price": 4107.51
+      },
+      {
+       "date": "2026-11-20",
+       "price": 4107.51
+      },
+      {
+       "date": "2026-11-21",
+       "price": 4107.51
+      },
+      {
+       "date": "2026-11-22",
+       "price": 4107.51
+      },
+      {
+       "date": "2026-11-23",
+       "price": 4149
+      },
+      {
+       "date": "2026-11-24",
+       "price": 4149
+      },
+      {
+       "date": "2026-11-25",
+       "price": 4024.53
+      },
+      {
+       "date": "2026-11-26",
+       "price": 4107.51
+      },
+      {
+       "date": "2026-11-27",
+       "price": 4107.51
+      },
+      {
+       "date": "2026-11-28",
+       "price": 4045
+      },
+      {
+       "date": "2026-11-29",
+       "price": 4045
+      },
+      {
+       "date": "2026-11-30",
+       "price": 4045
+      },
+      {
+       "date": "2026-12-02",
+       "price": 4149
+      },
+      {
+       "date": "2026-12-03",
+       "price": 4149
+      },
+      {
+       "date": "2026-12-04",
+       "price": 4149
+      },
+      {
        "date": "2026-12-07",
-       "price": 4045.0
+       "price": 4045
       }
      ],
      "url": "https://www.lazada.com.ph//products/i15482837606-s133110759589.html?spm=a2o42.cart.0.0.7b423e17jWdVtr&urlFlag=true&tradePath=%2CcartPriceDrop%2Ccart",
@@ -553,8 +2073,180 @@
     "lbofag": {
      "history": [
       {
+       "date": "2026-10-19",
+       "price": 10495
+      },
+      {
+       "date": "2026-10-20",
+       "price": 10495
+      },
+      {
+       "date": "2026-10-21",
+       "price": 10495
+      },
+      {
+       "date": "2026-10-22",
+       "price": 10495
+      },
+      {
+       "date": "2026-10-23",
+       "price": 10995
+      },
+      {
+       "date": "2026-10-24",
+       "price": 10995
+      },
+      {
+       "date": "2026-10-25",
+       "price": 10995
+      },
+      {
+       "date": "2026-10-26",
+       "price": 10995
+      },
+      {
+       "date": "2026-10-27",
+       "price": 10445.25
+      },
+      {
+       "date": "2026-10-28",
+       "price": 10445.25
+      },
+      {
+       "date": "2026-10-29",
+       "price": 9495.25
+      },
+      {
+       "date": "2026-10-30",
+       "price": 9095.45
+      },
+      {
+       "date": "2026-10-31",
+       "price": 9095.45
+      },
+      {
+       "date": "2026-11-01",
+       "price": 10495
+      },
+      {
+       "date": "2026-11-02",
+       "price": 10495
+      },
+      {
+       "date": "2026-11-03",
+       "price": 10495
+      },
+      {
+       "date": "2026-11-04",
+       "price": 10495
+      },
+      {
+       "date": "2026-11-06",
+       "price": 9995
+      },
+      {
+       "date": "2026-11-07",
+       "price": 9995
+      },
+      {
+       "date": "2026-11-09",
+       "price": 9995
+      },
+      {
+       "date": "2026-11-10",
+       "price": 9995
+      },
+      {
+       "date": "2026-11-11",
+       "price": 8005
+      },
+      {
+       "date": "2026-11-12",
+       "price": 9205
+      },
+      {
+       "date": "2026-11-13",
+       "price": 9205
+      },
+      {
+       "date": "2026-11-15",
+       "price": 9995
+      },
+      {
+       "date": "2026-11-16",
+       "price": 9995
+      },
+      {
+       "date": "2026-11-17",
+       "price": 9865.3
+      },
+      {
+       "date": "2026-11-18",
+       "price": 9760.35
+      },
+      {
+       "date": "2026-11-19",
+       "price": 9655.4
+      },
+      {
+       "date": "2026-11-20",
+       "price": 9865.3
+      },
+      {
+       "date": "2026-11-21",
+       "price": 9865.3
+      },
+      {
+       "date": "2026-11-22",
+       "price": 9865.3
+      },
+      {
+       "date": "2026-11-23",
+       "price": 9865.3
+      },
+      {
+       "date": "2026-11-24",
+       "price": 9865.3
+      },
+      {
+       "date": "2026-11-25",
+       "price": 9865.3
+      },
+      {
+       "date": "2026-11-26",
+       "price": 9970.25
+      },
+      {
+       "date": "2026-11-27",
+       "price": 9970.25
+      },
+      {
+       "date": "2026-11-28",
+       "price": 9995
+      },
+      {
+       "date": "2026-11-29",
+       "price": 9995
+      },
+      {
+       "date": "2026-11-30",
+       "price": 9495
+      },
+      {
+       "date": "2026-12-02",
+       "price": 10775.1
+      },
+      {
+       "date": "2026-12-03",
+       "price": 10775.1
+      },
+      {
+       "date": "2026-12-04",
+       "price": 10775.1
+      },
+      {
        "date": "2026-12-07",
-       "price": 9995.0
+       "price": 9995
       }
      ],
      "url": "https://www.lazada.com.ph//products/i5358731876-s32036801436.html?spm=a2o42.cart.0.0.7b423e17jWdVtr&urlFlag=true&tradePath=%2CcartPriceDrop%2Ccart",
@@ -570,8 +2262,180 @@
     "l136ka": {
      "history": [
       {
+       "date": "2026-10-19",
+       "price": 2695
+      },
+      {
+       "date": "2026-10-20",
+       "price": 2695
+      },
+      {
+       "date": "2026-10-21",
+       "price": 2695
+      },
+      {
+       "date": "2026-10-22",
+       "price": 2695
+      },
+      {
+       "date": "2026-10-23",
+       "price": 2695
+      },
+      {
+       "date": "2026-10-24",
+       "price": 2695
+      },
+      {
+       "date": "2026-10-25",
+       "price": 2695
+      },
+      {
+       "date": "2026-10-26",
+       "price": 2695
+      },
+      {
+       "date": "2026-10-27",
+       "price": 2695
+      },
+      {
+       "date": "2026-10-28",
+       "price": 2695
+      },
+      {
+       "date": "2026-10-29",
+       "price": 2695
+      },
+      {
+       "date": "2026-10-30",
+       "price": 2695
+      },
+      {
+       "date": "2026-10-31",
+       "price": 2695
+      },
+      {
+       "date": "2026-11-01",
+       "price": 2695
+      },
+      {
+       "date": "2026-11-02",
+       "price": 2795
+      },
+      {
+       "date": "2026-11-03",
+       "price": 2795
+      },
+      {
+       "date": "2026-11-04",
+       "price": 2795
+      },
+      {
+       "date": "2026-11-06",
+       "price": 2695
+      },
+      {
+       "date": "2026-11-07",
+       "price": 2695
+      },
+      {
+       "date": "2026-11-09",
+       "price": 2695
+      },
+      {
+       "date": "2026-11-10",
+       "price": 2695
+      },
+      {
+       "date": "2026-11-11",
+       "price": 2156
+      },
+      {
+       "date": "2026-11-12",
+       "price": 2695
+      },
+      {
+       "date": "2026-11-13",
+       "price": 2695
+      },
+      {
+       "date": "2026-11-15",
+       "price": 2695
+      },
+      {
+       "date": "2026-11-16",
+       "price": 2695
+      },
+      {
+       "date": "2026-11-17",
+       "price": 2795
+      },
+      {
+       "date": "2026-11-18",
+       "price": 2795
+      },
+      {
+       "date": "2026-11-19",
+       "price": 2767.05
+      },
+      {
+       "date": "2026-11-20",
+       "price": 2767.05
+      },
+      {
+       "date": "2026-11-21",
+       "price": 2767.05
+      },
+      {
+       "date": "2026-11-22",
+       "price": 2767.05
+      },
+      {
+       "date": "2026-11-23",
+       "price": 2711.15
+      },
+      {
+       "date": "2026-11-24",
+       "price": 2711.15
+      },
+      {
+       "date": "2026-11-25",
+       "price": 2711.15
+      },
+      {
+       "date": "2026-11-26",
+       "price": 2767.05
+      },
+      {
+       "date": "2026-11-27",
+       "price": 2767.05
+      },
+      {
+       "date": "2026-11-28",
+       "price": 2695
+      },
+      {
+       "date": "2026-11-29",
+       "price": 2695
+      },
+      {
+       "date": "2026-11-30",
+       "price": 2695
+      },
+      {
+       "date": "2026-12-02",
+       "price": 2795
+      },
+      {
+       "date": "2026-12-03",
+       "price": 2795
+      },
+      {
+       "date": "2026-12-04",
+       "price": 2795
+      },
+      {
        "date": "2026-12-07",
-       "price": 2695.0
+       "price": 2695
       }
      ],
      "url": "https://www.lazada.com.ph//products/i4462018137-s26411915807.html?spm=a2o42.cart.0.0.7b423e17jWdVtr&urlFlag=true&tradePath=6000001%2Cpdp%2CcartPriceDrop%2Ccart",
