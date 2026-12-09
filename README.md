@@ -44,6 +44,15 @@ Open your GitHub Pages link (`https://<your-username>.github.io/<repo-name>/`).
 
 The graph gets one point per day, so it needs a couple of days to look like a line.
 
+### Importing old price history
+Open **Settings (one-time)** on the dashboard and choose an export file (.json) from
+your old tracker. The dashboard matches each product to your current listings by the
+item and SKU numbers in the Lazada link (the `i123-s456` part), shows you each pair to
+check, and adds the missing days to the graph. It keeps one price per day (the last
+one recorded that day, Manila time), never overwrites days you already have, and is
+safe to run twice. Products in the file that aren't in your tracker are skipped.
+Don't import while a price check is running.
+
 ## One-time setup
 
 ### 1. GitHub

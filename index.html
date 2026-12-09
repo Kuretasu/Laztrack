@@ -55,7 +55,11 @@ details[open] summary{border-bottom:1px solid var(--bd)}details>div{padding:2px 
 <label>GitHub token</label><input id="tok" type="password" placeholder="github_pat_..." autocomplete="off">
 <div class="g2"><div><label>GitHub username</label><input id="own"></div><div><label>Repository name</label><input id="rep"></div></div>
 <div class="row"><button class="b" id="sv">Save settings</button></div>
-<div class="small" style="margin-top:6px">The token stays in this browser only.</div></div></details>
+<div class="small" style="margin-top:6px">The token stays in this browser only.</div>
+<div class="cap" style="margin-top:14px">IMPORT OLD PRICE HISTORY</div>
+<div class="small" style="margin:4px 0">Choose an export file (.json) from your old tracker. Prices are matched to your current listings by the item and SKU numbers in each Lazada link, and only days you don’t already have are added.</div>
+<input type="file" id="impfile" accept=".json,application/json">
+<div id="imp"></div></div></details>
 
 <details class="card" id="addbox"><summary>＋ Add product</summary><div>
 <label>Name</label><input id="n" placeholder="e.g. External hard drive">
@@ -237,5 +241,60 @@ $("list").onclick=async function(e){var b=e.target.closest("button");if(!b)retur
       if(fresh||added){try{await runCheck();msg("Saved. Checking the new listing(s) now; refresh in about 3 minutes.",true)}catch(x){msg("Saved. New listings will be checked at the next daily check.",true)}}
       else msg("Saved.",true)
     }catch(x){msg("Couldn’t save: "+x.message)}}};
+// ---- import price history from an old tracker's export ----
+var imp=null;
+function lzId(u){var m=/(?:^|[\/-])i(\d+)-s(\d+)/.exec(u||"");return m?m[1]+"-"+m[2]:null}
+function mday(ts){return new Date(ts).toLocaleDateString("en-CA",{timeZone:"Asia/Manila"})}
+function buildPlan(exp){
+  var byId={},groups={},unmatched=[],plan=[];
+  prods.forEach(function(p){norm(p).forEach(function(l){var k=lzId(l.url);if(k)(byId[k]=byId[k]||[]).push({p:p,l:l})})});
+  (exp.products||[]).forEach(function(e){var k=lzId(e.url),t=k&&byId[k];
+    if(!t){unmatched.push(e.name||e.url||"?");return}
+    var g=groups[k]=groups[k]||{t:t,names:[],pts:[]};g.names.push(e.name||"");
+    (e.priceHistory||[]).forEach(function(x){if(x&&Number(x.price)>0&&x.timestamp)g.pts.push(x)})});
+  Object.keys(groups).forEach(function(k){var g=groups[k],byDay={};
+    g.pts.sort(function(a,b){return a.timestamp<b.timestamp?-1:1}).forEach(function(x){byDay[mday(x.timestamp)]=Number(x.price)});
+    var days=Object.keys(byDay).sort().map(function(d){return{date:d,price:byDay[d]}});
+    g.t.forEach(function(x){plan.push({pid:x.p.id,pname:x.p.name,lid:x.l.id,url:x.l.url,label:x.l.label||"",exName:g.names[0],days:days})})});
+  return{plan:plan,unmatched:unmatched}}
+function mergeInto(dbx,plan){var added=0,listings=0;
+  dbx.products=dbx.products||{};
+  plan.forEach(function(it){
+    var rec=dbx.products[it.pid]||(dbx.products[it.pid]={});
+    if(rec.history&&!rec.listings){rec.listings={main:{history:rec.history}};delete rec.history}
+    rec.listings=rec.listings||{};
+    var lr=rec.listings[it.lid]||(rec.listings[it.lid]={history:[]});
+    if(!lr.url)lr.url=it.url;if(lr.label===undefined)lr.label=it.label;
+    var hist=lr.history=lr.history||[],have={},n=0;hist.forEach(function(x){have[x.date]=1});
+    it.days.forEach(function(d){if(!have[d.date]){hist.push({date:d.date,price:d.price});n++}});
+    hist.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
+    added+=n;if(n)listings++});
+  return{added:added,listings:listings}}
+async function readPrices(){
+  try{var x=await gh(R()+"/contents/data/prices.json");return{db:JSON.parse(b64d(x.content)),sha:x.sha}}
+  catch(e){if(/^404/.test(e.message))return{db:{currency:cur,products:{}},sha:null};throw e}}
+async function applyImport(plan){
+  for(var attempt=0;attempt<3;attempt++){
+    var c=await readPrices(),r=mergeInto(c.db,plan);
+    try{await gh(R()+"/contents/data/prices.json","PUT",{message:"Import old price history",content:b64e(JSON.stringify(c.db,null,1)+"\n"),sha:c.sha||undefined});
+      return{db:c.db,added:r.added,listings:r.listings}}
+    catch(e){if(attempt<2&&/^(409|422)/.test(e.message))continue;throw e}}}
+function renderImp(){var el=$("imp");if(!imp){el.innerHTML="";return}
+  var rows=imp.plan.map(function(it){var d=it.days;
+    return '<div style="padding:5px 0;border-bottom:1px solid var(--bd)"><div class="small">'+esc(it.exName.slice(0,70))+'</div><div>→ <b>'+esc(it.pname)+(it.label?' ('+esc(it.label)+')':'')+'</b> <span class="small">· '+d.length+' days'+(d.length?', '+dl(d[0].date)+' to '+dl(d[d.length-1].date):'')+'</span></div></div>'}).join("");
+  el.innerHTML=(imp.plan.length?'<div class="small" style="margin-top:8px">Matched '+imp.plan.length+' of your listing(s). Check each pair is the same product:</div>'+rows+'<div class="row"><button class="b" id="impgo">Import</button><button class="b g" id="impno">Cancel</button></div>':'<div class="small" style="margin-top:8px">None of the products in that file match your current links.</div>')
+   +(imp.unmatched.length?'<div class="small" style="margin-top:8px">Not in your tracker, skipped ('+imp.unmatched.length+'): '+esc(imp.unmatched.map(function(n){return n.slice(0,40)}).join("; ").slice(0,400))+'</div>':'')}
+$("impfile").onchange=async function(){var f=this.files&&this.files[0];if(!f)return;
+  try{var exp=JSON.parse(await f.text());
+    if(!exp||!Array.isArray(exp.products)||!exp.products.some(function(p){return p&&Array.isArray(p.priceHistory)}))throw new Error("no products with price history");
+    imp=buildPlan(exp);renderImp()}
+  catch(e){imp=null;renderImp();msg("That doesn’t look like a price tracker export file ("+e.message+").")}};
+$("imp").onclick=async function(e){var b=e.target.closest("button");if(!b)return;
+  if(b.id==="impno"){imp=null;$("impfile").value="";renderImp();return}
+  if(b.id==="impgo"){if(!need())return;b.disabled=true;
+    try{var r=await applyImport(imp.plan);db=r.db;imp=null;$("impfile").value="";renderImp();render();
+      msg(r.added?("Imported "+r.added+" daily prices into "+r.listings+" listing(s)."):"Nothing new to import: you already have those days.",true)}
+    catch(x){b.disabled=false;msg("Couldn’t import: "+x.message)}}};
+
 load();
 </script></body></html>
