@@ -109,14 +109,14 @@ def extract_price(page):
     return None, None
 
 
-def diagnose(page, n):
+def diagnose(page, n, status=None):
     """Print what the page actually contains when no price was found."""
     try:
         html = page.content()
         body = page.inner_text("body")
         samples = [s.strip() for s in re.findall(r".{0,30}" + CUR_RE, body)[:4]]
         blocks = page.locator("script[type='application/ld+json']").count()
-        print(f"  attempt {n}: no price found. title: {page.title()[:70]!r}")
+        print(f"  attempt {n}: no price found. HTTP status: {status} | title: {page.title()[:70]!r} | page text length: {len(body)}")
         print(f"    ld+json blocks: {blocks} | pdt_price in page: {'pdt_price' in html}"
               f" | salePrice in page: {'salePrice' in html}")
         print(f"    price-like text: {samples}")
@@ -129,7 +129,8 @@ def fetch_price(browser, url, tries=3):
         ctx = browser.new_context(user_agent=UA, locale="en-US", viewport={"width": 1280, "height": 900})
         page = ctx.new_page()
         try:
-            page.goto(url, wait_until="domcontentloaded", timeout=45000)
+            resp = page.goto(url, wait_until="domcontentloaded", timeout=45000)
+            status = resp.status if resp else None
             page.wait_for_timeout(3000)
             try:
                 page.wait_for_selector(", ".join(SELECTORS), timeout=8000)
@@ -143,7 +144,7 @@ def fetch_price(browser, url, tries=3):
                 listed = parse_price(old.first.inner_text()) if old.count() else None
                 print(f"  price source: {src}" + (f" | crossed-out list price on page: {listed}" if listed else ""))
                 return price
-            diagnose(page, n)
+            diagnose(page, n, status)
         except Exception as e:
             print(f"  attempt {n} failed: {e}")
         finally:
@@ -245,6 +246,10 @@ def check_product(browser, p, rec, cur, state):
         print("Checking", disp)
         state["total"] += 1
         price = fetch_price(browser, l["url"])
+        state["streak"] = 0 if price is not None else state["streak"] + 1
+        state["ok"] += 1 if price is not None else 0
+        if state["streak"] >= 4 and state["ok"] == 0:
+            state["abort"] = True  # nothing has worked at all; don't hammer the rest
         prev = prev_before_today(hist)
         if prev is not None:
             before.append(prev)
@@ -253,6 +258,8 @@ def check_product(browser, p, rec, cur, state):
             state["failed"].append(disp)
             if hist:
                 after.append((hist[-1]["price"], who, l["url"]))
+            if state["abort"]:
+                break
             continue
         existing = hist[-1] if hist and hist[-1]["date"] == TODAY else None
         unchanged = existing is not None and existing["price"] == price
@@ -304,7 +311,7 @@ def main():
             db = {"products": {}}
     db["currency"] = cfg.get("currency", "")
     cur = db["currency"]
-    state = {"first": True, "total": 0, "failures": 0, "failed": []}
+    state = {"first": True, "total": 0, "failures": 0, "failed": [], "streak": 0, "ok": 0, "abort": False}
 
     # low-memory flags help on small devices
     launch = {"headless": True, "args": ["--disable-dev-shm-usage", "--disable-gpu"]}
@@ -321,9 +328,15 @@ def main():
             rec.pop("url", None)
             rec.update(name=p["name"], variant=p.get("variant"), target=p.get("target"))
             check_product(browser, p, rec, cur, state)
+            if state["abort"]:
+                break
         browser.close()
 
-    if state["failed"]:
+    if state["abort"]:
+        telegram("⚠️ Lazada gave empty pages for the first " + str(len(state["failed"])) + " listings, so this run "
+                 "stopped early. If you use the NAS exit node, check that the NAS is on and the "
+                 "exit node is approved in Tailscale.")
+    elif state["failed"]:
         telegram("⚠️ Couldn't read the price for " + str(len(state["failed"])) + " listing(s):\n- "
                  + "\n- ".join(state["failed"])
                  + "\nLazada may have changed its page or blocked the bot.")
