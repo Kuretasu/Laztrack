@@ -35,6 +35,9 @@ Open your GitHub Pages link (`https://<your-username>.github.io/<repo-name>/`).
   a list of every listing's price with a **Cheapest** tag, and one line per listing
   on the graph. Your target price applies to the cheapest listing.
 - **Graph icon:** shows or hides the price graph for that product.
+  Above the graph, a **Daily / Monthly** switch changes the view for all graphs
+  (your choice is remembered). Monthly shows one dot per month at that month's
+  average price; hover or tap a dot to see the month's low, high and number of days.
 - **Pen icon:** edit the name, variant label, target price and listings. Add or remove
   listings with **＋ Add listing** and ✕. If you change a listing's link, you can
   choose to start a fresh price history for it.
