@@ -16,6 +16,9 @@ from playwright.sync_api import sync_playwright
 sys.stdout.reconfigure(line_buffering=True)
 TZ = ZoneInfo(os.getenv("TZ_NAME", "Asia/Manila"))  # change to match your country
 TODAY = datetime.now(TZ).strftime("%Y-%m-%d")
+# Only send a "price drop" message when the price fell by at least this many percent
+# compared with the previous check. Prices are still logged either way.
+MIN_DROP_PCT = float(os.getenv("MIN_DROP_PCT", "10"))
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
 SELECTORS = [  # the price Lazada shows in big type; crossed-out list prices are skipped
@@ -271,7 +274,7 @@ def check_product(browser, p, rec, cur, state):
         print(f"  {price} (previous {prev})")
         if not unchanged:
             changed = True
-            if prev is not None and price < prev:
+            if prev is not None and price < prev and (prev - price) / prev * 100 >= MIN_DROP_PCT:
                 drop = prev - price
                 head = f"• {who}: " if who else "• "
                 events.append(f"{head}{money(cur, price)} (was {money(cur, prev)}, "

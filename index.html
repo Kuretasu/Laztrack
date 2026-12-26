@@ -35,7 +35,8 @@ main{max-width:600px;margin:0 auto;padding:12px}h1{font-size:18px;margin:0}
 .legend{display:flex;flex-wrap:wrap;gap:2px 12px;padding:0 4px 4px;font-size:11px;color:var(--mut)}
 .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
 .cap{font-size:11px;letter-spacing:.1em;color:var(--mut);font-weight:700}
-.small{font-size:12px;color:var(--mut)}svg.ch{width:100%;height:auto;display:block}
+.small{font-size:12px;color:var(--mut)}svg.ch,svg.chax{display:block}
+.chwrap{display:flex}.chax{flex:0 0 auto}.chscroll{flex:1;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .dn{color:var(--ok)}.up{color:var(--bad)}
 input{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--inp);color:var(--tx);font:inherit;margin-top:3px}
 label{font-size:12px;color:var(--mut);display:block;margin-top:8px}
@@ -77,7 +78,7 @@ details[open] summary{border-bottom:1px solid var(--bd)}details>div{padding:2px 
 <div id="list"></div></main>
 <script>
 var cfg={token:"",owner:"",repo:""},prods=[],db={products:{}},cur="",editing={},charts={},addRows=[{label:"",url:""}];
-var view=(function(){try{return localStorage.getItem("lzd-view")==="monthly"?"monthly":"daily"}catch(e){return"daily"}})();
+var view=(function(){try{var v=localStorage.getItem("lzd-view");return v==="monthly"||v==="weekly"?v:"daily"}catch(e){return"daily"}})();
 var PAL=["#5b7cf0","#2fc9c0","#b07cf5","#e6c84a","#f06fb0","#8fd14f"];
 (function(){var h=location.hostname.split("."),p=location.pathname.split("/").filter(Boolean);
 if(/github\.io$/.test(location.hostname)){cfg.owner=h[0];cfg.repo=p[0]||""}
@@ -115,38 +116,52 @@ async function mutate(fn,message){
 async function runCheck(){var info=await gh(R());await gh(R()+"/actions/workflows/check-prices.yml/dispatches","POST",{ref:info.default_branch})}
 function need(){if(!cfg.token||!cfg.owner||!cfg.repo){$("setup").open=true;msg("Add your GitHub token in Settings first.");return false}return true}
 
-function monthly(h){var m={},order=[];
-  h.forEach(function(x){var k=x.date.slice(0,7),o=m[k];if(!o){o=m[k]={sum:0,n:0,lo:x.price,hi:x.price};order.push(k)}o.sum+=x.price;o.n++;o.lo=Math.min(o.lo,x.price);o.hi=Math.max(o.hi,x.price)});
-  return order.sort().map(function(k){var o=m[k];return{date:k+"-01",price:Math.round(o.sum/o.n*100)/100,lo:o.lo,hi:o.hi,n:o.n}})}
+function agg(h,keyFn){var m={},order=[];
+  h.forEach(function(x){var k=keyFn(x.date),o=m[k];if(!o){o=m[k]={sum:0,n:0,lo:x.price,hi:x.price};order.push(k)}o.sum+=x.price;o.n++;o.lo=Math.min(o.lo,x.price);o.hi=Math.max(o.hi,x.price)});
+  return order.sort().map(function(k){var o=m[k];return{date:k,price:Math.round(o.sum/o.n*100)/100,lo:o.lo,hi:o.hi,n:o.n}})}
+function weekStart(d){var t=new Date(d+"T00:00:00Z"),k=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-k);return t.toISOString().slice(0,10)}
+function monthly(h){return agg(h,function(d){return d.slice(0,7)+"-01"})}
+function weekly(h){return agg(h,weekStart)}
+function aggView(h){return view==="monthly"?monthly(h):view==="weekly"?weekly(h):h}
 function mlabel(d){return new Date(d+"T00:00:00").toLocaleDateString(undefined,{month:"short",year:"2-digit"})}
-function mtip(x){return mlabel(x.date)+": avg "+f(x.price)+" (low "+f(x.lo)+", high "+f(x.hi)+", "+x.n+" day"+(x.n===1?"":"s")+")"}
-function viewSwitch(){return '<div class="segrow"><span class="small">'+(view==="monthly"?"Monthly average":"")+'</span><span class="seg"><button data-a="view" data-v="daily"'+(view==="daily"?' class="on"':'')+'>Daily</button><button data-a="view" data-v="monthly"'+(view==="monthly"?' class="on"':'')+'>Monthly</button></span></div>'}
+function aggTip(x){var w=view==="weekly";return (w?"Week of "+dl(x.date):mlabel(x.date))+": avg "+f(x.price)+" (low "+f(x.lo)+", high "+f(x.hi)+", "+x.n+" day"+(x.n===1?"":"s")+")"}
+function viewSwitch(){var b=function(v,t){return '<button data-a="view" data-v="'+v+'"'+(view===v?' class="on"':'')+'>'+t+'</button>'};
+  return '<div class="segrow"><span class="small">'+(view==="monthly"?"Monthly average":view==="weekly"?"Weekly average":"")+'</span><span class="seg">'+b("daily","Daily")+b("weekly","Weekly")+b("monthly","Monthly")+'</span></div>'}
+function scrollCharts(){if(document.querySelectorAll)document.querySelectorAll(".chscroll").forEach(function(e){e.scrollLeft=e.scrollWidth})}
+
 function chart(p,series,idx){
-  var W=600,H=180,L=66,Rm=14,T=22,B=24,hasT=p.target!=null,multi=series.length>1,dates=[],all=[];
+  var AX=62,H=180,T=22,B=24,P0=14,Rm=16,hasT=p.target!=null,multi=series.length>1,dates=[],all=[];
   series.forEach(function(se){se.h.forEach(function(x){if(dates.indexOf(x.date)<0)dates.push(x.date);all.push(x.price)})});
   dates.sort();if(hasT)all.push(p.target);
-  var mon=view==="monthly",nd=dates.length,rad=mon?6:nd<=14?5:nd<=31?4.5:3.8,lab=function(d){return mon?mlabel(d):dl(d)},tip=function(x){return mon?mtip(x):dl(x.date)+': '+f(x.price)};
+  var nd=dates.length,agg2=view!=="daily",mon=view==="monthly",gap=mon?64:agg2?44:22,rad=mon?6:agg2?5.5:4.5,
+      lw=(typeof $("list").clientWidth==="number"&&$("list").clientWidth)||620,avail=Math.max(240,lw-18-AX),
+      Wp=Math.max(avail,P0+Rm+(nd-1)*gap),
+      lab=function(d){return mon?mlabel(d):dl(d)},tip=function(x){return agg2?aggTip(x):dl(x.date)+': '+f(x.price)};
   var mn=Math.min.apply(null,all),mx=Math.max.apply(null,all);
   if(mn===mx){mn-=1;mx+=1}var pad=(mx-mn)*.12;mn-=pad;mx+=pad;
-  function X(d){var i=dates.indexOf(d);return dates.length===1?(L+W-Rm)/2:L+i*(W-L-Rm)/(dates.length-1)}
+  function X(d){var i=dates.indexOf(d);return nd===1?(P0+Wp-Rm)/2:P0+i*(Wp-P0-Rm)/(nd-1)}
   function Y(a){return T+(mx-a)*(H-T-B)/(mx-mn)}
-  var s='<svg class="ch" viewBox="0 0 '+W+' '+H+'"><defs><linearGradient id="g'+idx+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--line);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--line);stop-opacity:.02"/></linearGradient></defs>';
+  var ax='<svg class="chax" width="'+AX+'" height="'+H+'" viewBox="0 0 '+AX+' '+H+'">',
+      s='<svg class="ch" width="'+Wp+'" height="'+H+'" viewBox="0 0 '+Wp+' '+H+'"><defs><linearGradient id="g'+idx+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--line);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--line);stop-opacity:.02"/></linearGradient></defs>';
   for(var g=0;g<4;g++){var a=mn+(mx-mn)*g/3,y=Y(a);
-    s+='<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+y+'" y2="'+y+'" stroke="var(--bd)" stroke-dasharray="3 4"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="var(--mut)">'+cur+Math.round(a).toLocaleString()+'</text>'}
+    s+='<line x1="0" x2="'+Wp+'" y1="'+y+'" y2="'+y+'" stroke="var(--bd)" stroke-dasharray="3 4"/>';
+    ax+='<text x="'+(AX-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="var(--mut)">'+cur+Math.round(a).toLocaleString()+'</text>'}
+  ax+='</svg>';
   series.forEach(function(se,si){var h=se.h,col=multi?PAL[si%PAL.length]:"var(--line)",pts=h.map(function(x){return X(x.date)+","+Y(x.price)}).join(" ");
     if(h.length>1){
       if(!multi){var base=Y(mn);s+='<path d="M'+X(h[0].date)+','+base+' '+h.map(function(x){return"L"+X(x.date)+","+Y(x.price)}).join(" ")+' L'+X(h[h.length-1].date)+','+base+' Z" fill="url(#g'+idx+')"/>'}
       s+='<polyline fill="none" stroke="'+col+'" stroke-width="2.5" stroke-linejoin="round" points="'+pts+'"/>'}
     if(multi)h.forEach(function(x){s+='<circle cx="'+X(x.date)+'" cy="'+Y(x.price)+'" r="'+rad+'" fill="'+col+'"><title>'+esc(se.label)+" "+tip(x)+'</title></circle>'})});
-  if(hasT){var ty=Y(p.target);s+='<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+ty+'" y2="'+ty+'" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 4"/><text x="'+(W-Rm)+'" y="'+(ty-5)+'" text-anchor="end" font-size="11" font-weight="700" fill="var(--acc)">Target '+f(p.target)+'</text>'}
+  if(hasT){var ty=Y(p.target);s+='<line x1="0" x2="'+Wp+'" y1="'+ty+'" y2="'+ty+'" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 4"/><text x="'+(Wp-Rm+4)+'" y="'+(ty-5)+'" text-anchor="end" font-size="11" font-weight="700" fill="var(--acc)">Target '+f(p.target)+'</text>'}
   if(!multi){var h=series[0].h,pr=h.map(function(x){return x.price}),hi=pr.indexOf(Math.max.apply(null,pr)),lo=pr.indexOf(Math.min.apply(null,pr)),mark=h.length>1&&hi!==lo;
     h.forEach(function(x,i){if(mark&&(i===hi||i===lo))return;s+='<circle cx="'+X(x.date)+'" cy="'+Y(x.price)+'" r="'+rad+'" fill="var(--card)" stroke="var(--line)" stroke-width="2"><title>'+tip(x)+'</title></circle>'});
-    var pin=function(i,col,dy){var x=X(h[i].date),y=Y(h[i].price),an=x<L+50?"start":x>W-60?"end":"middle";
+    var pin=function(i,col,dy){var x=X(h[i].date),y=Y(h[i].price),an=x<50?"start":x>Wp-60?"end":"middle";
       return '<circle cx="'+x+'" cy="'+y+'" r="'+(rad+2.5)+'" fill="'+col+'" stroke="var(--card)" stroke-width="2"><title>'+tip(h[i])+'</title></circle><text x="'+x+'" y="'+(y+dy)+'" text-anchor="'+an+'" font-size="12" font-weight="700" fill="'+col+'">'+f(h[i].price)+'</text>'};
     if(mark)s+=pin(hi,"var(--bad)",-10)+pin(lo,"var(--ok)",19)}
-  var st=Math.max(1,Math.ceil(dates.length/5));
-  dates.forEach(function(d,i){if(i%st===0||i===dates.length-1)s+='<text x="'+X(d)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="var(--mut)">'+lab(d)+'</text>'});
+  var st=Math.max(1,Math.ceil(72/(nd>1?(Wp-P0-Rm)/(nd-1):72)));
+  dates.forEach(function(d,i){if(i%st===0||i===nd-1)s+='<text x="'+X(d)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="var(--mut)">'+lab(d)+'</text>'});
   s+='</svg>';
+  s='<div class="chwrap">'+ax+'<div class="chscroll">'+s+'</div></div>';
   if(multi)s+='<div class="legend">'+series.map(function(se,si){return '<span><i style="background:'+PAL[si%PAL.length]+'"></i>'+esc(se.label)+'</span>'}).join("")+'</div>';
   return s}
 
@@ -189,11 +204,12 @@ function render(){
           return '<div class="cr"><span class="dot" style="background:'+r.col+'"></span><span class="lb">'+esc(labelOf(r.l,r.j,n))+'</span>'+(r===best?'<span class="tag">Cheapest</span>':'')
           +(dd<0?'<span class="dn small">▼ '+f(-dd)+'</span>':dd>0?'<span class="up small">▲ '+f(dd)+'</span>':'')
           +'<b>'+(r.last==null?'—':f(r.last))+'</b>'+(isUrl(r.l.url)?'<a href="'+esc(r.l.url)+'" target="_blank" rel="noopener" title="Open this listing" aria-label="Open this listing">'+IC.ext+'</a>':'')+'</div>'}).join("")+'</div>'}
-      if(charts[p.id]){var series=has.map(function(r){return{label:labelOf(r.l,r.j,n)||p.name,h:view==="monthly"?monthly(r.h):r.h}});
+      if(charts[p.id]){var series=has.map(function(r){return{label:labelOf(r.l,r.j,n)||p.name,h:aggView(r.h)}});
         body+='<div style="padding:6px 8px 4px">'+viewSwitch()+chart(p,series,idx)+(!multi&&best.prev!=null?'<div class="small '+(d<0?'dn':d>0?'up':'')+'" style="padding:0 4px 4px">'+(d<0?'▼ ':d>0?'▲ ':'– ')+f(Math.abs(d))+' vs previous check</div>':'')+'</div>'}}
     out+='<div class="card">'+head+(editing[p.id]?editor(p,idx):"")+body+'</div>'});
   $("list").innerHTML=out||'<div class="card pad small">No products yet. Open “Add product” above.</div>';
-  $("upd").textContent=db.updated?"Last checked "+db.updated.replace("T"," "):"Not checked yet"}
+  $("upd").textContent=db.updated?"Last checked "+db.updated.replace("T"," "):"Not checked yet";
+  scrollCharts()}
 
 async function load(){
   try{
@@ -230,7 +246,7 @@ $("list").onclick=async function(e){var b=e.target.closest("button");if(!b)retur
   if(b.dataset.rm!==undefined){var rows=b.closest(".rows");i=+rows.dataset.i;p=prods[i];syncDraft(i);var d=editing[p.id];
     if(d.listings.length>1)d.listings.splice(+b.dataset.rm,1);else msg("A product needs at least one listing.");render();return}
   if(!b.dataset.a)return;
-  if(b.dataset.a==="view"){view=b.dataset.v==="monthly"?"monthly":"daily";try{localStorage.setItem("lzd-view",view)}catch(x){}render();return}
+  if(b.dataset.a==="view"){view=b.dataset.v==="monthly"||b.dataset.v==="weekly"?b.dataset.v:"daily";try{localStorage.setItem("lzd-view",view)}catch(x){}render();return}
   i=+b.dataset.i;p=prods[i];a=b.dataset.a;
   if(a==="edit"){if(editing[p.id])delete editing[p.id];else editing[p.id]={name:p.name,variant:p.variant||"",target:p.target==null?"":p.target,listings:norm(p).map(function(l){return{id:l.id,label:l.label||"",url:l.url}})};render();return}
   if(a==="chart"){charts[p.id]=!charts[p.id];render();return}
@@ -309,5 +325,7 @@ $("imp").onclick=async function(e){var b=e.target.closest("button");if(!b)return
       msg(r.added?("Imported "+r.added+" daily prices into "+r.listings+" listing(s)."):"Nothing new to import: you already have those days.",true)}
     catch(x){b.disabled=false;msg("Couldn’t import: "+x.message)}}};
 
+if(typeof window!=="undefined"){var lastW=window.innerWidth,rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){
+  if(window.innerWidth===lastW)return;lastW=window.innerWidth;prods.forEach(function(p,i){if(editing[p.id])syncDraft(i)});render()},250)})}
 load();
 </script></body></html>

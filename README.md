@@ -8,9 +8,11 @@ dashboard, and messages you on Telegram when a price drops or hits your target.
   exit node), because Lazada blocks GitHub's own servers.
 - **Dashboard:** `index.html`, hosted with GitHub Pages. Add, edit and remove
   products, see prices, and open a graph per product.
-- **Alerts:** one Telegram message per product on any price drop (with the amount and
-  percentage, per listing), plus the cheapest price now, and when the cheapest price
-  first reaches your target.
+- **Alerts:** one Telegram message per product when a listing's price drops by **10% or
+  more** compared with the previous check (with the amount and percentage), plus the
+  cheapest price now, and when the cheapest price first reaches your target. Smaller
+  drops are still logged and graphed, just not messaged. To change the 10%, edit
+  `MIN_DROP_PCT` near the top of `scraper.py`.
 
 ## What's in this repo
 
@@ -35,9 +37,12 @@ Open your GitHub Pages link (`https://<your-username>.github.io/<repo-name>/`).
   a list of every listing's price with a **Cheapest** tag, and one line per listing
   on the graph. Your target price applies to the cheapest listing.
 - **Graph icon:** shows or hides the price graph for that product.
-  Above the graph, a **Daily / Monthly** switch changes the view for all graphs
-  (your choice is remembered). Monthly shows one dot per month at that month's
-  average price; hover or tap a dot to see the month's low, high and number of days.
+  Above the graph, a **Daily / Weekly / Monthly** switch changes the view for all
+  graphs (your choice is remembered). Weekly and monthly show one dot per week or
+  month at the average price; hover or tap a dot to see the low, high and number
+  of days. When there is a lot of history, the graph scrolls sideways so the dots
+  stay spaced out (the price scale on the left stays put, and it opens at the newest
+  data).
 - **Pen icon:** edit the name, variant label, target price and listings. Add or remove
   listings with **＋ Add listing** and ✕. If you change a listing's link, you can
   choose to start a fresh price history for it.
